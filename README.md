@@ -30,7 +30,13 @@ The project covers the complete machine learning development lifecycle, from dat
 
 ## Demonstration
 
-<!-- Insert the demonstration video here after uploading it to GitHub. -->
+ 
+
+https://github.com/user-attachments/assets/0fdc7061-1842-44ad-ac5c-9a34fd5e0606
+
+
+
+
 
 ## Key Features
 
