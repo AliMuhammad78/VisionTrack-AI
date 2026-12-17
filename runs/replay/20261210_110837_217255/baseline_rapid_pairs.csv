@@ -1,0 +1,3 @@
+track_id,first_frame,second_frame,first_event,second_event,gap_s
+106,1851,1856,ENTRY,EXIT,0.1667
+149,2232,2239,ENTRY,EXIT,0.2333

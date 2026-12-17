@@ -1,0 +1,56 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+.env
+.env.*
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.webm
+*.mkv
+
+# Dataset and annotations
+data/dataset/
+data/labels_backup/
+data/sample_frames/
+data/test_annotations_import/
+data/uploads/
+data/videos/
+
+# Generated processing outputs
+runs/processing/
+runs/detect/
+runs/virtual_gate/
+snapshots/
+
+# Database and local calibration
+*.db
+*.db-wal
+*.db-shm
+config/gate_config.json
+
+# Model checkpoints
+*.pt
+*.onnx
+
+# Old frontend
+frontend_backup/
+
+# Temporary files
+*.tmp
+*.cache
+*.log*.bak

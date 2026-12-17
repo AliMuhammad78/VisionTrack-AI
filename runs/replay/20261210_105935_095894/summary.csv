@@ -1,0 +1,6 @@
+experiment,ema_alpha,median_window,entries,exits,total,rapid_pairs
+baseline,0.8,1,16,56,72,2
+ema_0_5,0.5,1,15,55,70,1
+ema_0_3,0.3,1,14,54,68,0
+median_3,0.8,3,15,55,70,1
+median_5,0.8,5,15,55,70,1

@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gate Calibration | VisionTrack</title>
+<link rel="icon" type="image/png" href="/static/assets/favicon.png">
+
+<style>
+
+/* ==========================================
+   GLOBAL DESIGN
+========================================== */
+
+:root {
+    --bg: #080f1d;
+    --surface: #111c30;
+    --border: #26364d;
+    --primary: #14b8a6;
+    --blue: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --red: #ef4444;
+    --green: #34d399;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    gap: 25px;
+    background: #080f1df5;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.connection {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.connection.online {
+    color: var(--green);
+}
+
+.connection.offline {
+    color: #f87171;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.page-header {
+    text-align: center;
+    padding: 75px 7% 45px;
+    background: radial-gradient(
+        ellipse at center,
+        #115e5933,
+        transparent 65%
+    );
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.page-header h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    letter-spacing: -2px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg, #2dd4bf, #38bdf8
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.page-header p {
+    color: var(--muted);
+    max-width: 700px;
+    margin: auto;
+    font-size: 17px;
+}
+
+/* ==========================================
+   WORKFLOW STEPS
+========================================== */
+
+.workflow {
+    max-width: 1050px;
+    margin: 0 auto 45px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.workflow-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 8px;
+    color: var(--muted);
+    border-bottom: 2px solid var(--border);
+}
+
+.workflow-step span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 13px;
+}
+
+.workflow-step.active {
+    color: #2dd4bf;
+    border-bottom-color: var(--primary);
+}
+
+.workflow-step.active span,
+.workflow-step.done span {
+    background: #134e4a;
+    color: #5eead4;
+}
+
+.workflow-step.done {
+    color: var(--green);
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 0 30px 80px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    min-width: 0;
+    box-shadow: 0 15px 40px #0002;
+}
+
+.panel h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+/* ==========================================
+   SESSION INFORMATION
+========================================== */
+
+.session-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.session-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.session-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.session-item strong {
+    display: block;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   CALIBRATION WORKSPACE
+========================================== */
+
+.calibration-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2.5fr)
+        minmax(280px, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.status-tag {
+    background: #25354b;
+    color: #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.status-tag.confirmed {
+    background: #134e4a;
+    color: #5eead4;
+}
+
+.status-tag.review {
+    background: #49381c;
+    color: #fcd34d;
+}
+
+/* ==========================================
+   VIDEO CANVAS
+========================================== */
+
+.canvas-wrap {
+    position: relative;
+    background: #050a12;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+canvas {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    cursor: crosshair;
+    touch-action: manipulation;
+}
+
+.preview-empty {
+    min-height: 350px;
+    background: #0b1526;
+    border: 1px dashed #3b526e;
+    border-radius: 12px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+.preview-empty strong {
+    color: var(--text);
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.frame-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   NEW: VIDEO TIMELINE
+========================================== */
+
+.frame-navigation {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #0b1526;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.timeline-heading,
+.timeline-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timeline-heading strong {
+    font-size: 15px;
+}
+
+.timeline-heading output {
+    color: #5eead4;
+    font-size: 18px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+#frame-slider {
+    width: 100%;
+    margin: 18px 0 8px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+#frame-slider:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.timeline-labels {
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.frame-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.frame-actions .button {
+    min-height: 38px;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.frame-message {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.frame-message.error {
+    color: #fca5a5;
+}
+
+/* ==========================================
+   GATE LEGEND
+========================================== */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.line {
+    width: 25px;
+    height: 4px;
+    border-radius: 3px;
+}
+
+.outer {
+    background: var(--red);
+}
+
+.inner {
+    background: var(--green);
+}
+
+/* ==========================================
+   DRAWING INSTRUCTIONS
+========================================== */
+
+.instruction {
+    margin-top: 20px;
+    background: #0b1526;
+    border-left: 3px solid var(--primary);
+    padding: 15px 18px;
+    border-radius: 6px;
+}
+
+.instruction strong {
+    color: #5eead4;
+    font-size: 14px;
+}
+
+.instruction p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.point-progress {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.point {
+    text-align: center;
+    padding: 9px;
+    border: 1px solid var(--border);
+    background: #0b1526;
+    border-radius: 7px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.point.done {
+    background: #123c36;
+    color: #5eead4;
+    border-color: #24766a;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #17263d;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.button:hover:not(:disabled) {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.primary {
+    background: linear-gradient(
+        135deg, #0d9488, #0891b2
+    );
+    border-color: transparent;
+    color: white;
+}
+
+.primary:hover:not(:disabled) {
+    box-shadow: 0 8px 25px #14b8a633;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.button-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.full {
+    width: 100%;
+}
+
+.control-panel {
+    display: grid;
+    gap: 25px;
+}
+
+/* ==========================================
+   DIRECTION GUIDE
+========================================== */
+
+.direction-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #0b1526;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.direction-box svg {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+}
+
+.direction-text {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.direction-text div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.entry-text {
+    color: var(--green);
+}
+
+.exit-text {
+    color: #f87171;
+}
+
+.guide {
+    margin-top: 20px;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.guide li {
+    margin-bottom: 10px;
+}
+
+/* ==========================================
+   PROCESSING SECTION
+========================================== */
+
+.processing-panel {
+    margin-top: 28px;
+    padding: 35px;
+    background: linear-gradient(
+        130deg, #102e35, #111c30
+    );
+}
+
+.processing-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.processing-layout p {
+    color: var(--muted);
+    max-width: 700px;
+    font-size: 14px;
+}
+
+.process-button {
+    min-width: 210px;
+    min-height: 53px;
+}
+
+.processing-status {
+    margin-top: 25px;
+    padding: 22px;
+    border: 1px solid #315064;
+    background: #0b1526;
+    border-radius: 12px;
+}
+
+.processing-status h3 {
+    margin-bottom: 10px;
+}
+
+.processing-status p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #26364d;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-animation {
+    height: 100%;
+    width: 35%;
+    background: linear-gradient(
+        90deg, #14b8a6, #38bdf8
+    );
+    border-radius: 20px;
+    animation: processing 1.8s infinite ease-in-out;
+}
+
+@keyframes processing {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(300%);
+    }
+}
+
+.elapsed {
+    color: #5eead4;
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+}
+
+.results-link {
+    margin-top: 20px;
+}
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
+.notice {
+    margin-bottom: 25px;
+    padding: 16px 20px;
+    border: 1px solid #315064;
+    background: #142b45;
+    border-radius: 10px;
+    color: #bfdbfe;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.notice.error {
+    background: #381c29;
+    color: #fca5a5;
+    border-color: #713342;
+}
+
+.notice.success {
+    background: #10352e;
+    color: #5eead4;
+    border-color: #206253;
+}
+
+.no-session {
+    text-align: center;
+    padding: 70px 25px;
+}
+
+.no-session h2 {
+    font-size: 32px;
+}
+
+.no-session p {
+    color: var(--muted);
+    margin: 15px auto 25px;
+    max-width: 500px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    padding: 55px 7% 25px;
+    background: #060b14;
+    border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.footer-grid p,
+.footer-grid a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-links h3 {
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.copyright strong {
+    color: var(--primary);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1050px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .calibration-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .control-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        position: relative;
+    }
+
+    .nav-links {
+        gap: 12px 20px;
+    }
+
+    .session-grid,
+    .control-panel,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 0 15px 50px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .processing-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .workflow-step {
+        font-size: 12px;
+        flex-direction: column;
+    }
+
+    .page-header {
+        padding: 50px 7% 30px;
+    }
+
+    .frame-actions {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .frame-navigation {
+        padding: 12px;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     NAVIGATION
+========================================== -->
+
+<header class="navbar">
+
+    <a href="/dashboard" class="logo">
+        Vision<span>Track</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="/dashboard">Home</a>
+
+        <a href="/static/analyze.html">Analyze Video</a>
+
+        <a href="/static/calibrate.html"
+           class="active"
+           id="calibration-link"
+           aria-current="page">
+            Gate Calibration
+        </a>
+
+        <a href="/static/results.html"
+           id="analytics-link">
+            Analytics
+        </a>
+
+        <a href="/static/models.html">Model Lab</a>
+
+        <a href="/static/about.html">About</a>
+
+    </nav>
+
+    <div class="connection" id="connection" role="status">
+        ● Checking session
+    </div>
+
+</header>
+
+<main>
+
+<!-- ==========================================
+     PAGE HEADER
+========================================== -->
+
+<section class="page-header">
+
+    <div class="eyebrow">
+        VisionTrack / Spatial Calibration
+    </div>
+
+    <h1>
+        Define your
+        <span class="gradient-text">virtual gate.</span>
+    </h1>
+
+    <p>
+        Navigate through your recording, select a clear frame
+        and configure two virtual lines to identify
+        directional visitor crossings.
+    </p>
+
+</section>
+
+<section class="workflow">
+
+    <div class="workflow-step done">
+        <span>01</span>
+        Upload Video
+    </div>
+
+    <div class="workflow-step active">
+        <span>02</span>
+        Calibrate &amp; Process
+    </div>
+
+    <div class="workflow-step">
+        <span>03</span>
+        Explore Results
+    </div>
+
+</section>
+
+<div class="container">
+
+    <!-- NOTIFICATIONS -->
+
+    <div id="notice"
+         class="notice"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <!-- NO SESSION -->
+
+    <section id="no-session"
+             class="panel no-session"
+             hidden>
+
+        <h2>No active video session</h2>
+
+        <p>
+            Upload a video recording before configuring
+            your virtual gate.
+        </p>
+
+        <a href="/static/analyze.html"
+           class="button primary">
+            Upload a Video &rarr;
+        </a>
+
+    </section>
+
+    <div id="workspace" hidden>
+
+        <!-- SESSION DETAILS -->
+
+        <section class="session-grid">
+
+            <article class="session-item">
+                <small>Video recording</small>
+                <strong id="video-name">—</strong>
+            </article>
+
+            <article class="session-item">
+                <small>Camera identity</small>
+                <strong id="camera-name">—</strong>
+            </article>
+
+            <article class="session-item">
+                <small>Detection model</small>
+                <strong id="model-name">—</strong>
+            </article>
+
+        </section>
+
+        <!-- CALIBRATION WORKSPACE -->
+
+        <section class="calibration-grid">
+
+            <article class="panel">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            Calibration workspace
+                        </div>
+
+                        <h2>Camera preview</h2>
+
+                    </div>
+
+                    <span id="gate-status"
+                          class="status-tag">
+                        Not calibrated
+                    </span>
+
+                </div>
+
+                <!-- ==================================
+                     NEW: FRAME NAVIGATION
+                ================================== -->
+
+                <div id="frame-navigation"
+                     class="frame-navigation"
+                     hidden>
+
+                    <div class="timeline-heading">
+
+                        <strong>Video Timeline</strong>
+
+                        <output id="frame-time"
+                                for="frame-slider">
+                            00:00.000
+                        </output>
+
+                    </div>
+
+                    <input type="range"
+                           id="frame-slider"
+                           min="0"
+                           max="0"
+                           step="1"
+                           value="0"
+                           aria-label="Select video frame"
+                           disabled>
+
+                    <div class="timeline-labels">
+
+                        <span>00:00</span>
+
+                        <span id="frame-counter">
+                            Frame — / —
+                        </span>
+
+                        <span id="video-duration">
+                            —
+                        </span>
+
+                    </div>
+
+                    <div class="frame-actions">
+
+                        <button type="button"
+                                id="back-five-btn"
+                                class="button"
+                                disabled>
+                            &laquo; 5 Seconds
+                        </button>
+
+                        <button type="button"
+                                id="prev-frame-btn"
+                                class="button"
+                                disabled>
+                            &larr; Previous Frame
+                        </button>
+
+                        <button type="button"
+                                id="next-frame-btn"
+                                class="button"
+                                disabled>
+                            Next Frame &rarr;
+                        </button>
+
+                        <button type="button"
+                                id="forward-five-btn"
+                                class="button"
+                                disabled>
+                            5 Seconds &raquo;
+                        </button>
+
+                    </div>
+
+                    <p id="frame-message"
+                       class="frame-message"
+                       role="status">
+
+                        Move the timeline to a clear frame
+                        before drawing your gate.
+
+                    </p>
+
+                </div>
+
+                <!-- VIDEO PREVIEW -->
+
+                <div id="preview-empty"
+                     class="preview-empty">
+
+                    <strong>Loading video preview</strong>
+
+                    <p>Retrieving the video frame...</p>
+
+                </div>
+
+                <div id="canvas-wrap"
+                     class="canvas-wrap"
+                     hidden>
+
+                    <canvas id="gate-canvas"
+                            aria-label="Camera preview for drawing gate lines">
+                    </canvas>
+
+                </div>
+
+                <div class="frame-details">
+
+                    <span id="preview-label">
+                        Selected video frame
+                    </span>
+
+                    <span id="resolution">—</span>
+
+                </div>
+
+                <div class="legend">
+
+                    <div class="legend-item">
+                        <span class="line outer"></span>
+                        Line A · Outer
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="line inner"></span>
+                        Line B · Inner
+                    </div>
+
+                </div>
+
+                <div class="instruction">
+
+                    <strong id="instruction-title">
+                        Draw your virtual gate
+                    </strong>
+
+                    <p id="instruction-text">
+                        Click two points for Line A,
+                        followed by two points for Line B.
+                    </p>
+
+                </div>
+
+                <div class="point-progress">
+
+                    <div id="point-0" class="point">A1</div>
+                    <div id="point-1" class="point">A2</div>
+                    <div id="point-2" class="point">B1</div>
+                    <div id="point-3" class="point">B2</div>
+
+                </div>
+
+            </article>
+
+            <!-- GATE CONTROLS -->
+
+            <aside class="control-panel">
+
+                <article class="panel">
+
+                    <div class="eyebrow">Configuration</div>
+
+                    <h2>Gate controls</h2>
+
+                    <p class="description">
+                        Generate a suggestion automatically
+                        or draw your own gate manually.
+                    </p>
+
+                    <button id="suggest-btn"
+                            class="button full"
+                            style="margin-top: 22px;"
+                            disabled>
+                        Suggest Gate Automatically
+                    </button>
+
+                    <div class="button-group">
+
+                        <button id="undo-btn"
+                                class="button"
+                                disabled>
+                            Undo Point
+                        </button>
+
+                        <button id="redraw-btn"
+                                class="button"
+                                disabled>
+                            Redraw
+                        </button>
+
+                    </div>
+
+                    <button id="swap-btn"
+                            class="button full"
+                            style="margin-top: 12px;"
+                            disabled>
+                        Swap Entry / Exit Direction
+                    </button>
+
+                    <button id="confirm-btn"
+                            class="button primary full"
+                            style="margin-top: 16px;"
+                            disabled>
+                        Confirm &amp; Save Gate
+                    </button>
+
+                    <ul class="guide">
+
+                        <li>
+                            Select a clear frame using the timeline.
+                        </li>
+
+                        <li>
+                            Place both lines across the
+                            intended passage.
+                        </li>
+
+                        <li>
+                            Do not allow the lines to intersect.
+                        </li>
+
+                        <li>
+                            Keep sufficient distance
+                            between the two lines.
+                        </li>
+
+                        <li>
+                            Always review automatic suggestions.
+                        </li>
+
+                        <li>
+                            Use footage from a fixed camera.
+                        </li>
+
+                    </ul>
+
+                </article>
+
+                <!-- DIRECTION GUIDE -->
+
+                <article class="panel">
+
+                    <div class="eyebrow">How it works</div>
+
+                    <h2>Crossing direction</h2>
+
+                    <div class="direction-box">
+
+                        <svg viewBox="0 0 280 210"
+                             role="img"
+                             aria-label="Entry crosses line A then line B">
+
+                            <rect x="25" y="12"
+                                  width="230" height="185"
+                                  rx="10"
+                                  fill="#16253a"/>
+
+                            <text x="140" y="35"
+                                  fill="#94a3b8"
+                                  font-size="12"
+                                  text-anchor="middle">
+                                INSIDE
+                            </text>
+
+                            <rect x="45" y="78"
+                                  width="190" height="60"
+                                  fill="#14b8a6"
+                                  opacity=".08"/>
+
+                            <path d="M45 78H235"
+                                  stroke="#34d399"
+                                  stroke-width="4"/>
+
+                            <text x="52" y="68"
+                                  fill="#6ee7b7"
+                                  font-size="12">
+                                B · INNER
+                            </text>
+
+                            <path d="M45 138H235"
+                                  stroke="#ef4444"
+                                  stroke-width="4"/>
+
+                            <text x="52" y="157"
+                                  fill="#fca5a5"
+                                  font-size="12">
+                                A · OUTER
+                            </text>
+
+                            <path d="M115 172V49
+                                     M105 61L115 49L125 61"
+                                  fill="none"
+                                  stroke="#34d399"
+                                  stroke-width="3"/>
+
+                            <path d="M175 49V172
+                                     M165 160L175 172L185 160"
+                                  fill="none"
+                                  stroke="#f87171"
+                                  stroke-width="3"/>
+
+                            <text x="140" y="189"
+                                  fill="#94a3b8"
+                                  font-size="12"
+                                  text-anchor="middle">
+                                OUTSIDE
+                            </text>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="direction-text">
+
+                        <div>
+                            <strong class="entry-text">
+                                Entry
+                            </strong>
+                            <span>A → B</span>
+                        </div>
+
+                        <div>
+                            <strong class="exit-text">
+                                Exit
+                            </strong>
+                            <span>B → A</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </aside>
+
+        </section>
+
+        <!-- PROCESSING SECTION -->
+
+        <section class="panel processing-panel">
+
+            <div class="processing-layout">
+
+                <div>
+
+                    <div class="eyebrow">
+                        GPU inference engine
+                    </div>
+
+                    <h2>Start video processing</h2>
+
+                    <p>
+                        Once the gate is confirmed, VisionTrack
+                        will detect people, assign tracking IDs,
+                        count directional crossings and record
+                        events in the database.
+                    </p>
+
+                    <p style="margin-top: 10px;">
+                        The entire recording will be processed,
+                        regardless of the selected preview frame.
+                    </p>
+
+                </div>
+
+                <button id="process-btn"
+                        class="button primary process-button"
+                        disabled>
+                    Start Processing &rarr;
+                </button>
+
+            </div>
+
+            <div id="processing-status"
+                 class="processing-status"
+                 role="status"
+                 hidden>
+
+                <h3 id="processing-title">
+                    Processing your recording
+                </h3>
+
+                <p id="processing-message">
+                    YOLO26n and BoT-SORT are analyzing
+                    your video using the local GPU.
+                </p>
+
+                <div id="progress-track"
+                     class="progress-track">
+
+                    <div class="progress-animation"></div>
+
+                </div>
+
+                <span id="elapsed" class="elapsed">
+                    Elapsed: 00:00
+                </span>
+
+                <p id="processing-note"
+                   style="margin-top: 12px;">
+
+                    Keep the backend server running.
+                    Results will be available when
+                    processing finishes.
+
+                </p>
+
+            </div>
+
+            <a id="view-results-btn"
+               href="/static/results.html"
+               class="button primary results-link"
+               hidden>
+                Explore Analytics &rarr;
+            </a>
+
+        </section>
+
+    </div>
+
+</div>
+
+</main>
+
+<!-- ==========================================
+     FOOTER
+========================================== -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="logo">
+                Vision<span>Track</span>
+            </div>
+
+            <p style="margin-top: 14px; max-width: 380px;">
+
+                Intelligent visitor tracking and analytics
+                powered by deep learning, computer vision
+                and directional gate detection.
+
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Explore</h3>
+
+            <a href="/dashboard">Home</a>
+
+            <a href="/static/analyze.html">
+                Video Analysis
+            </a>
+
+            <a href="/static/results.html">
+                Analytics
+            </a>
+
+            <a href="/static/models.html">
+                Model Laboratory
+            </a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Resources</h3>
+
+            <a href="/static/about.html">About Project</a>
+
+            <a href="/docs">API Documentation</a>
+
+            <a href="https://github.com/AliMuhammad78"
+               target="_blank"
+               rel="noopener">
+                GitHub Profile
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <span>
+            &copy; 2026 VisionTrack. Academic Project.
+        </span>
+
+        <span>
+            Designed &amp; Developed by
+            <strong>Muhammad Ali Saagar</strong>
+            · University of Gujrat
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const canvas = $("gate-canvas");
+const ctx = canvas.getContext("2d");
+
+const text = (id, value) => {
+    $(id).textContent = value;
+};
+
+/* ==========================================
+   SESSION MANAGEMENT
+========================================== */
+
+let runId = new URLSearchParams(
+    window.location.search
+).get("run_id");
+
+if (!runId) {
+    try {
+        runId = sessionStorage.getItem(
+            "visiontrack_run_id"
+        );
+    } catch {
+        runId = null;
+    }
+}
+
+const state = {
+    run: null,
+    image: null,
+    points: [],
+    confirmed: false,
+    busy: false,
+    finished: false,
+
+    // Video timeline state
+    currentFrame: 0,
+    totalFrames: 0,
+    fps: 0,
+    duration: 0
+};
+
+let timer = null;
+
+const base = () =>
+    `/api/runs/${encodeURIComponent(runId)}`;
+
+/* ==========================================
+   API COMMUNICATION
+========================================== */
+
+async function api(url, options = {}) {
+
+    const response = await fetch(url, {
+        ...options,
+        cache: "no-store"
+    });
+
+    let data;
+
+    try {
+
+        data = await response.json();
+
+    } catch {
+
+        throw new Error(
+            `Unexpected response: HTTP ${response.status}`
+        );
+
+    }
+
+    if (!response.ok) {
+
+        const message =
+            typeof data.detail === "string"
+                ? data.detail
+                : Array.isArray(data.detail)
+                    ? data.detail.map(x => x.msg).join("; ")
+                    : `HTTP ${response.status}`;
+
+        throw new Error(message);
+    }
+
+    return data;
+}
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
+function notice(message, type = "") {
+
+    const el = $("notice");
+
+    el.hidden = !message;
+    el.className = `notice ${type}`;
+    el.textContent = message;
+}
+
+function frameMessage(message, error = false) {
+
+    const el = $("frame-message");
+
+    el.textContent = message;
+
+    el.classList.toggle("error", error);
+}
+
+/* ==========================================
+   SESSION NAVIGATION
+========================================== */
+
+function updateLinks() {
+
+    const query =
+        `?run_id=${encodeURIComponent(runId)}`;
+
+    $("calibration-link").href =
+        `/static/calibrate.html${query}`;
+
+    $("analytics-link").href =
+        `/static/results.html${query}`;
+
+    $("view-results-btn").href =
+        `/static/results.html${query}`;
+
+    try {
+
+        sessionStorage.setItem(
+            "visiontrack_run_id",
+            runId
+        );
+
+    } catch {
+        // URL parameter remains available.
+    }
+}
+
+/* ==========================================
+   UPDATE BUTTONS AND CONTROLS
+========================================== */
+
+function updateControls() {
+
+    const editable =
+        !!state.image &&
+        !!state.run &&
+        !state.busy &&
+        !state.finished &&
+        state.run.status === "pending";
+
+    const canNavigate =
+        editable && state.totalFrames > 0;
+
+    // Timeline controls
+    $("frame-slider").disabled =
+        !canNavigate || state.totalFrames < 2;
+
+    $("prev-frame-btn").disabled =
+        !canNavigate || state.currentFrame <= 0;
+
+    $("back-five-btn").disabled =
+        !canNavigate || state.currentFrame <= 0;
+
+    $("next-frame-btn").disabled =
+        !canNavigate ||
+        state.currentFrame >= state.totalFrames - 1;
+
+    $("forward-five-btn").disabled =
+        !canNavigate ||
+        state.currentFrame >= state.totalFrames - 1;
+
+    // Gate controls
+    $("suggest-btn").disabled = !editable;
+
+    $("undo-btn").disabled =
+        !editable || !state.points.length;
+
+    $("redraw-btn").disabled =
+        !editable || !state.points.length;
+
+    $("swap-btn").disabled =
+        !editable || state.points.length !== 4;
+
+    $("confirm-btn").disabled =
+        !editable ||
+        state.points.length !== 4 ||
+        state.confirmed;
+
+    $("process-btn").disabled =
+        !editable || !state.confirmed;
+
+    canvas.style.cursor =
+        editable && state.points.length < 4
+            ? "crosshair"
+            : "default";
+
+    const status = $("gate-status");
+
+    status.className = "status-tag";
+
+    if (state.finished) {
+
+        status.textContent = "Session closed";
+
+    } else if (state.confirmed) {
+
+        status.textContent = "Gate confirmed";
+        status.classList.add("confirmed");
+
+    } else if (state.points.length === 4) {
+
+        status.textContent = "Review required";
+        status.classList.add("review");
+
+    } else if (state.points.length) {
+
+        status.textContent = "Drawing gate";
+
+    } else {
+
+        status.textContent = "Not calibrated";
+
+    }
+
+    for (let i = 0; i < 4; i++) {
+
+        $(`point-${i}`).classList.toggle(
+            "done",
+            i < state.points.length
+        );
+    }
+}
+
+function setBusy(value) {
+    state.busy = value;
+    updateControls();
+}
+
+/* ==========================================
+   DRAW GATE ON CANVAS
+========================================== */
+
+function draw() {
+
+    if (!state.image) return;
+
+    ctx.clearRect(
+        0, 0,
+        canvas.width,
+        canvas.height
+    );
+
+    ctx.drawImage(
+        state.image,
+        0, 0,
+        canvas.width,
+        canvas.height
+    );
+
+    const unit = Math.max(
+        1,
+        Math.min(canvas.width, canvas.height) / 300
+    );
+
+    const colors = ["#ef4444", "#34d399"];
+
+    const pixel = p => [
+        p[0] * (canvas.width - 1),
+        p[1] * (canvas.height - 1)
+    ];
+
+    for (let line = 0; line < 2; line++) {
+
+        const a = state.points[line * 2];
+        const b = state.points[line * 2 + 1];
+
+        if (!a) continue;
+
+        const [x1, y1] = pixel(a);
+
+        // Draw completed gate line
+        if (b) {
+
+            const [x2, y2] = pixel(b);
+
+            ctx.beginPath();
+
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+
+            ctx.lineCap = "round";
+
+            ctx.strokeStyle = "#08101c";
+            ctx.lineWidth = 6 * unit;
+            ctx.stroke();
+
+            ctx.strokeStyle = colors[line];
+            ctx.lineWidth = 3.5 * unit;
+            ctx.stroke();
+        }
+
+        // Draw endpoints and labels
+        for (const [i, p] of [a, b].entries()) {
+
+            if (!p) continue;
+
+            const [x, y] = pixel(p);
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x, y,
+                5 * unit,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = colors[line];
+            ctx.fill();
+
+            ctx.strokeStyle = "#08101c";
+            ctx.lineWidth = 2 * unit;
+            ctx.stroke();
+
+            ctx.font = `bold ${13 * unit}px Arial`;
+
+            const label =
+                `${line === 0 ? "A" : "B"}${i + 1}`;
+
+            const tx = Math.max(
+                3 * unit,
+                Math.min(
+                    x + 8 * unit,
+                    canvas.width -
+                    ctx.measureText(label).width -
+                    3 * unit
+                )
+            );
+
+            const ty = Math.max(
+                16 * unit,
+                y - 8 * unit
+            );
+
+            ctx.strokeStyle = "#08101c";
+            ctx.lineWidth = 3 * unit;
+            ctx.strokeText(label, tx, ty);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(label, tx, ty);
+        }
+    }
+}
+
+/* ==========================================
+   DRAWING INSTRUCTIONS
+========================================== */
+
+function updateInstructions() {
+
+    const instructions = [
+        "Click the first endpoint of Line A (outer).",
+        "Click the second endpoint of Line A.",
+        "Click the first endpoint of Line B (inner).",
+        "Click the second endpoint of Line B.",
+        "Review both lines and confirm the gate."
+    ];
+
+    if (state.confirmed) {
+
+        text(
+            "instruction-title",
+            "Gate successfully confirmed"
+        );
+
+        text(
+            "instruction-text",
+            "A → B counts an entry. B → A counts an exit."
+        );
+
+    } else {
+
+        text(
+            "instruction-title",
+            `Calibration · ${state.points.length}/4 points`
+        );
+
+        text(
+            "instruction-text",
+            instructions[state.points.length]
+        );
+    }
+}
+
+function refreshGate() {
+
+    draw();
+    updateInstructions();
+    updateControls();
+}
+
+function applyLines(lines) {
+
+    state.points = lines
+        ? lines.flat().map(p => [
+            Number(p[0]),
+            Number(p[1])
+        ])
+        : [];
+
+    state.confirmed = false;
+
+    refreshGate();
+}
+
+/* ==========================================
+   NEW: FORMAT VIDEO TIMESTAMP
+========================================== */
+
+function formatTime(seconds, milliseconds = false) {
+
+    const ms = Math.max(
+        0,
+        Math.round(seconds * 1000)
+    );
+
+    const minutes = String(
+        Math.floor(ms / 60000)
+    ).padStart(2, "0");
+
+    const secs = String(
+        Math.floor(ms / 1000) % 60
+    ).padStart(2, "0");
+
+    const fraction = String(
+        ms % 1000
+    ).padStart(3, "0");
+
+    return `${minutes}:${secs}${
+        milliseconds ? "." + fraction : ""
+    }`;
+}
+
+/* ==========================================
+   NEW: UPDATE VIDEO TIMELINE
+========================================== */
+
+function updateTimeline(frame = state.currentFrame) {
+
+    $("frame-slider").max =
+        Math.max(0, state.totalFrames - 1);
+
+    $("frame-slider").value = frame;
+
+    text(
+        "frame-time",
+        formatTime(frame / state.fps, true)
+    );
+
+    text(
+        "video-duration",
+        formatTime(state.duration)
+    );
+
+    text(
+        "frame-counter",
+        `Frame ${frame + 1} / ${state.totalFrames} · ${state.fps.toFixed(2)} FPS`
+    );
+}
+
+/* ==========================================
+   NEW: FETCH SELECTED VIDEO FRAME
+========================================== */
+
+async function fetchPreview(frameNumber) {
+
+    const response = await fetch(
+        `${base()}/preview?frame=${frameNumber}`,
+        { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+
+        let message =
+            `Preview request failed: HTTP ${response.status}`;
+
+        try {
+
+            const data = await response.json();
+
+            if (typeof data.detail === "string") {
+                message = data.detail;
+            }
+
+        } catch {
+            // Retain the original HTTP error.
+        }
+
+        throw new Error(message);
+    }
+
+    // Read metadata from the updated FastAPI endpoint
+
+    const metadata = {
+
+        frame: Number(
+            response.headers.get("X-Frame-Number")
+        ),
+
+        total: Number(
+            response.headers.get("X-Total-Frames")
+        ),
+
+        fps: Number(
+            response.headers.get("X-FPS")
+        ),
+
+        duration: Number(
+            response.headers.get("X-Duration")
+        ),
+
+        timestamp: Number(
+            response.headers.get("X-Timestamp")
+        )
+    };
+
+    // Validate metadata
+
+    if (
+        !response.headers.has("X-Frame-Number") ||
+        !response.headers.has("X-Timestamp") ||
+        !Number.isInteger(metadata.total) ||
+        metadata.total < 1 ||
+        !Number.isInteger(metadata.frame) ||
+        metadata.frame !== frameNumber ||
+        metadata.frame < 0 ||
+        metadata.frame >= metadata.total ||
+        !Number.isFinite(metadata.fps) ||
+        metadata.fps <= 0 ||
+        !Number.isFinite(metadata.duration) ||
+        metadata.duration <= 0 ||
+        !Number.isFinite(metadata.timestamp) ||
+        metadata.timestamp < 0
+    ) {
+
+        throw new Error(
+            "Invalid video metadata. Make sure app/main.py has been updated."
+        );
+    }
+
+    // Convert response into a browser image
+
+    const blob = await response.blob();
+
+    const objectUrl = URL.createObjectURL(blob);
+
+    const image = new Image();
+
+    try {
+
+        image.src = objectUrl;
+
+        await image.decode();
+
+    } finally {
+
+        URL.revokeObjectURL(objectUrl);
+    }
+
+    if (
+        image.naturalWidth < 2 ||
+        image.naturalHeight < 2
+    ) {
+
+        throw new Error(
+            "Invalid video frame dimensions."
+        );
+    }
+
+    // Require consistent camera frame dimensions
+
+    if (
+        state.image &&
+        (
+            image.naturalWidth !== state.image.naturalWidth ||
+            image.naturalHeight !== state.image.naturalHeight
+        )
+    ) {
+
+        throw new Error(
+            "Video frame dimensions changed. Use footage with consistent dimensions."
+        );
+    }
+
+    // Update state only after successful loading
+
+    state.image = image;
+
+    state.currentFrame = metadata.frame;
+
+    state.totalFrames = metadata.total;
+
+    state.fps = metadata.fps;
+
+    state.duration = metadata.duration;
+
+    canvas.width = image.naturalWidth;
+
+    canvas.height = image.naturalHeight;
+
+    text(
+        "resolution",
+        `${canvas.width} × ${canvas.height}`
+    );
+
+    text(
+        "preview-label",
+        `Selected frame · ${formatTime(metadata.timestamp, true)}`
+    );
+
+    $("preview-empty").hidden = true;
+
+    $("canvas-wrap").hidden = false;
+
+    $("frame-navigation").hidden = false;
+
+    // Existing gate points are preserved
+
+    updateTimeline();
+
+    refreshGate();
+}
+
+/* ==========================================
+   NEW: FRAME NAVIGATION FUNCTION
+========================================== */
+
+async function navigateToFrame(requestedFrame) {
+
+    if (
+        state.busy ||
+        state.finished ||
+        !state.image ||
+        state.run?.status !== "pending" ||
+        !state.totalFrames
+    ) {
+        return;
+    }
+
+    if (!Number.isFinite(requestedFrame)) {
+        return;
+    }
+
+    const target = Math.max(
+        0,
+        Math.min(
+            state.totalFrames - 1,
+            Math.round(requestedFrame)
+        )
+    );
+
+    if (target === state.currentFrame) {
+
+        updateTimeline();
+
+        frameMessage("Current frame selected.");
+
+        return;
+    }
+
+    setBusy(true);
+
+    frameMessage(
+        `Loading frame ${target + 1}...`
+    );
+
+    try {
+
+        await fetchPreview(target);
+
+        frameMessage(
+            "Preview ready. Existing gate points remain unchanged while navigating."
+        );
+
+    } catch (error) {
+
+        // Retain previous successful frame
+
+        updateTimeline();
+
+        frameMessage(
+            `Unable to load frame: ${error.message}. Previous preview retained.`,
+            true
+        );
+
+    } finally {
+
+        setBusy(false);
+    }
+}
+
+/* ==========================================
+   NEW: PREVIOUS AND NEXT FRAME BUTTONS
+========================================== */
+
+$("prev-frame-btn").addEventListener(
+    "click",
+    () => {
+
+        navigateToFrame(
+            state.currentFrame - 1
+        );
+
+    }
+);
+
+$("next-frame-btn").addEventListener(
+    "click",
+    () => {
+
+        navigateToFrame(
+            state.currentFrame + 1
+        );
+
+    }
+);
+
+/* ==========================================
+   NEW: FIVE-SECOND NAVIGATION
+========================================== */
+
+$("back-five-btn").addEventListener(
+    "click",
+    () => {
+
+        const frames = Math.max(
+            1,
+            Math.round(5 * state.fps)
+        );
+
+        navigateToFrame(
+            state.currentFrame - frames
+        );
+
+    }
+);
+
+$("forward-five-btn").addEventListener(
+    "click",
+    () => {
+
+        const frames = Math.max(
+            1,
+            Math.round(5 * state.fps)
+        );
+
+        navigateToFrame(
+            state.currentFrame + frames
+        );
+
+    }
+);
+
+/* ==========================================
+   NEW: INTERACTIVE TIMELINE SLIDER
+========================================== */
+
+// Display the target timestamp while dragging
+
+$("frame-slider").addEventListener(
+    "input",
+    () => {
+
+        if (state.busy || !state.fps) return;
+
+        const target = Number(
+            $("frame-slider").value
+        );
+
+        updateTimeline(target);
+
+        frameMessage(
+            "Release the slider to load this frame."
+        );
+    }
+);
+
+// Fetch the selected frame after slider release
+
+$("frame-slider").addEventListener(
+    "change",
+    () => {
+
+        const target = Number(
+            $("frame-slider").value
+        );
+
+        navigateToFrame(target);
+
+    }
+);
+
+/* ==========================================
+   MANUAL GATE DRAWING
+========================================== */
+
+canvas.addEventListener("click", event => {
+
+    if (
+        state.busy ||
+        state.finished ||
+        !state.image ||
+        state.run?.status !== "pending" ||
+        state.points.length >= 4
+    ) {
+        return;
+    }
+
+    const rect = canvas.getBoundingClientRect();
+
+    const x = Math.max(
+        0,
+        Math.min(
+            1,
+            ((event.clientX - rect.left) / rect.width) *
+            canvas.width / (canvas.width - 1)
+        )
+    );
+
+    const y = Math.max(
+        0,
+        Math.min(
+            1,
+            ((event.clientY - rect.top) / rect.height) *
+            canvas.height / (canvas.height - 1)
+        )
+    );
+
+    state.points.push([x, y]);
+
+    state.confirmed = false;
+
+    refreshGate();
+});
+
+/* ==========================================
+   UNDO AND REDRAW
+========================================== */
+
+$("undo-btn").addEventListener("click", () => {
+
+    state.points.pop();
+
+    state.confirmed = false;
+
+    refreshGate();
+
+    notice("Last calibration point removed.");
+});
+
+$("redraw-btn").addEventListener("click", () => {
+
+    applyLines(null);
+
+    notice(
+        "Draw the outer line first, followed by the inner line."
+    );
+});
+
+/* ==========================================
+   SWAP ENTRY AND EXIT DIRECTION
+========================================== */
+
+$("swap-btn").addEventListener("click", () => {
+
+    if (state.points.length !== 4) return;
+
+    state.points = [
+        ...state.points.slice(2),
+        ...state.points.slice(0, 2)
+    ];
+
+    state.confirmed = false;
+
+    refreshGate();
+
+    notice(
+        "Entry and exit directions swapped. Confirm the gate again."
+    );
+});
+
+/* ==========================================
+   AUTOMATIC GATE SUGGESTION
+========================================== */
+
+$("suggest-btn").addEventListener(
+    "click",
+    async () => {
+
+        setBusy(true);
+
+        text(
+            "suggest-btn",
+            "Analyzing trajectories..."
+        );
+
+        notice(
+            "Analyzing pedestrian movement using the selected YOLO model."
+        );
+
+        try {
+
+            const data = await api(
+                `${base()}/suggest-gate`,
+                { method: "POST" }
+            );
+
+            if (data.suggested) {
+
+                applyLines(data.lines);
+
+                notice(
+                    "Gate suggested successfully. Review placement and direction before confirming.",
+                    "success"
+                );
+
+            } else {
+
+                notice(
+                    data.message ||
+                    "No suitable gate found. Draw it manually."
+                );
+            }
+
+        } catch (error) {
+
+            notice(
+                `Suggestion failed: ${error.message}`,
+                "error"
+            );
+
+        } finally {
+
+            text(
+                "suggest-btn",
+                "Suggest Gate Automatically"
+            );
+
+            setBusy(false);
+        }
+    }
+);
+
+/* ==========================================
+   VALIDATE GATE GEOMETRY
+========================================== */
+
+function validateGeometry() {
+
+    const p = state.points.map(point => [
+
+        Math.round(
+            point[0] * (canvas.width - 1)
+        ),
+
+        Math.round(
+            point[1] * (canvas.height - 1)
+        )
+
+    ]);
+
+    const [a, b, c, d] = p;
+
+    const length = (u, v) =>
+        Math.hypot(
+            v[0] - u[0],
+            v[1] - u[1]
+        );
+
+    if (
+        length(a, b) < 5 ||
+        length(c, d) < 5
+    ) {
+
+        throw new Error(
+            "Both lines must have sufficient length."
+        );
+    }
+
+    const cross = (u, v, q) =>
+        (v[0] - u[0]) * (q[1] - u[1]) -
+        (v[1] - u[1]) * (q[0] - u[0]);
+
+    const ac = cross(a, b, c);
+    const ad = cross(a, b, d);
+
+    const ca = cross(c, d, a);
+    const cb = cross(c, d, b);
+
+    if (
+        ac * ad <= 0 ||
+        ca * cb <= 0
+    ) {
+
+        throw new Error(
+            "The gate lines must be distinct and non-crossing."
+        );
+    }
+
+    const separation = Math.min(
+
+        Math.abs(ac) / length(a, b),
+
+        Math.abs(ad) / length(a, b),
+
+        Math.abs(ca) / length(c, d),
+
+        Math.abs(cb) / length(c, d)
+
+    );
+
+    // Backend currently uses 3-pixel tolerance
+
+    if (separation <= 6) {
+
+        throw new Error(
+            "The lines are too close. Increase the distance between them."
+        );
+    }
+}
+
+/* ==========================================
+   CONFIRM AND SAVE GATE
+========================================== */
+
+$("confirm-btn").addEventListener(
+    "click",
+    async () => {
+
+        if (state.points.length !== 4) return;
+
+        setBusy(true);
+
+        try {
+
+            validateGeometry();
+
+            const data = await api(
+                `${base()}/gate`,
+                {
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        line_a: state.points.slice(0, 2),
+
+                        line_b: state.points.slice(2)
+
+                    })
+                }
+            );
+
+            applyLines(data.lines);
+
+            state.confirmed = true;
+
+            refreshGate();
+
+            notice(
+                "Gate confirmed and saved. You can now start video processing.",
+                "success"
+            );
+
+        } catch (error) {
+
+            notice(
+                `Gate confirmation failed: ${error.message}`,
+                "error"
+            );
+
+        } finally {
+
+            setBusy(false);
+        }
+    }
+);
+
+/* ==========================================
+   PROCESSING TIMER
+========================================== */
+
+function startTimer() {
+
+    stopTimer();
+
+    const start = Date.now();
+
+    const update = () => {
+
+        const seconds = Math.floor(
+            (Date.now() - start) / 1000
+        );
+
+        text(
+            "elapsed",
+            `Elapsed: ${formatTime(seconds)}`
+        );
+    };
+
+    update();
+
+    timer = setInterval(update, 1000);
+}
+
+function stopTimer() {
+
+    if (timer !== null) {
+
+        clearInterval(timer);
+
+        timer = null;
+    }
+}
+
+/* ==========================================
+   PROCESSING INTERFACE
+========================================== */
+
+function showProcessing(resumed = false) {
+
+    $("processing-status").hidden = false;
+
+    $("progress-track").hidden = false;
+
+    $("processing-note").hidden = false;
+
+    text(
+        "processing-title",
+        "Processing your recording"
+    );
+
+    text(
+        "processing-message",
+        resumed
+            ? "Processing is already underway. Monitoring the existing session."
+            : "Person detection, tracking and directional crossing analysis are running."
+    );
+
+    text("process-btn", "Processing...");
+
+    $("view-results-btn").hidden = true;
+
+    startTimer();
+}
+
+/* ==========================================
+   PROCESSING COMPLETED
+========================================== */
+
+function showCompleted(result) {
+
+    stopTimer();
+
+    state.finished = true;
+
+    state.run.status = "completed";
+
+    $("processing-status").hidden = false;
+
+    $("progress-track").hidden = true;
+
+    $("processing-note").hidden = true;
+
+    text(
+        "processing-title",
+        "Video processing completed"
+    );
+
+    text(
+        "processing-message",
+        `Entries: ${result.entries} · Exits: ${result.exits}`
+    );
+
+    text(
+        "process-btn",
+        "Processing Completed"
+    );
+
+    $("view-results-btn").hidden = false;
+
+    text(
+        "elapsed",
+        "Results are ready"
+    );
+
+    notice(
+        "Video analysis completed successfully. Open the analytics page to explore your results.",
+        "success"
+    );
+
+    updateControls();
+}
+
+/* ==========================================
+   PROCESSING FAILED
+========================================== */
+
+function showFailed(message) {
+
+    stopTimer();
+
+    state.finished = true;
+
+    state.run.status = "failed";
+
+    $("progress-track").hidden = true;
+
+    $("processing-status").hidden = false;
+
+    $("processing-note").hidden = true;
+
+    text(
+        "processing-title",
+        "Processing unsuccessful"
+    );
+
+    text("processing-message", message);
+
+    text("elapsed", "");
+
+    text("process-btn", "Session Failed");
+
+    notice(
+        `${message}. Check the server terminal and create a new session if necessary.`,
+        "error"
+    );
+
+    updateControls();
+}
+
+/* ==========================================
+   CHECK EXISTING PROCESSING STATUS
+========================================== */
+
+const sleep = ms =>
+    new Promise(resolve =>
+        setTimeout(resolve, ms)
+    );
+
+async function waitForCompletion() {
+
+    let status = await api(base());
+
+    while (status.status === "processing") {
+
+        await sleep(2000);
+
+        status = await api(base());
+    }
+
+    return status;
+}
+
+/* ==========================================
+   START VIDEO PROCESSING
+========================================== */
+
+$("process-btn").addEventListener(
+    "click",
+    async () => {
+
+        if (
+            !state.confirmed ||
+            state.busy ||
+            state.run?.status !== "pending"
+        ) {
+            return;
+        }
+
+        setBusy(true);
+
+        showProcessing();
+
+        notice(
+            "Video processing started. The entire recording will be analyzed."
+        );
+
+        try {
+
+            let result;
+
+            try {
+
+                result = await api(
+                    `${base()}/process`,
+                    { method: "POST" }
+                );
+
+            } catch (error) {
+
+                // Recover the status if the request fails
+
+                const status =
+                    await waitForCompletion();
+
+                if (status.status === "completed") {
+
+                    result = status;
+
+                } else {
+
+                    state.run.status = status.status;
+
+                    throw new Error(
+                        status.error || error.message
+                    );
+                }
+            }
+
+            if (result.status === "processing") {
+
+                result = await waitForCompletion();
+
+            }
+
+            if (result.status !== "completed") {
+
+                state.run.status = result.status;
+
+                throw new Error(
+                    result.error ||
+                    "Video processing did not complete."
+                );
+            }
+
+            showCompleted(result);
+
+        } catch (error) {
+
+            if (state.run.status === "failed") {
+
+                showFailed(error.message);
+
+            } else {
+
+                stopTimer();
+
+                // Require a refresh if the server's
+                // current processing status is uncertain.
+
+                if (state.run.status !== "pending") {
+                    state.finished = true;
+                }
+
+                try {
+
+                    const latest = await api(base());
+
+                    state.run.status = latest.status;
+
+                    if (latest.status === "completed") {
+
+                        showCompleted(latest);
+                        return;
+
+                    }
+
+                    if (latest.status === "failed") {
+
+                        showFailed(
+                            latest.error || error.message
+                        );
+                        return;
+                    }
+
+                    state.finished =
+                        latest.status !== "pending";
+
+                } catch {
+
+                    state.finished = true;
+                }
+
+                $("progress-track").hidden = true;
+
+                $("processing-note").hidden = true;
+
+                text(
+                    "processing-title",
+                    "Unable to confirm processing status"
+                );
+
+                text(
+                    "processing-message",
+                    error.message
+                );
+
+                text(
+                    "process-btn",
+                    state.finished
+                        ? "Refresh Session"
+                        : "Start Processing →"
+                );
+
+                notice(
+                    `${error.message}. Check the server or refresh this page to retrieve the latest session status.`,
+                    "error"
+                );
+            }
+
+        } finally {
+
+            setBusy(false);
+        }
+    }
+);
+
+/* ==========================================
+   LOAD INITIAL VIDEO PREVIEW
+========================================== */
+
+async function loadPreview() {
+
+    // Retrieve first frame and video metadata
+
+    await fetchPreview(0);
+
+    // Load saved gate only once
+
+    const data = await api(
+        `${base()}/gate`
+    );
+
+    if (
+        data.width !== canvas.width ||
+        data.height !== canvas.height
+    ) {
+
+        throw new Error(
+            "Preview dimensions do not match the calibration reference."
+        );
+    }
+
+    applyLines(data.lines);
+
+    if (state.run.status === "pending") {
+
+        if (data.calibrated) {
+
+            notice(
+                "Saved camera calibration loaded. Select a clear frame, verify the gate position and confirm it.",
+                "success"
+            );
+
+        } else {
+
+            notice(
+                "Video preview ready. If the video starts with a black screen, use the timeline or the five-second navigation button to select a clear frame."
+            );
+        }
+    }
+}
+
+/* ==========================================
+   INITIALIZE PAGE
+========================================== */
+
+async function initialize() {
+
+    if (!runId) {
+
+        $("no-session").hidden = false;
+
+        text(
+            "connection",
+            "● No active session"
+        );
+
+        return;
+    }
+
+    updateLinks();
+
+    setBusy(true);
+
+    try {
+
+        state.run = await api(base());
+
+        $("workspace").hidden = false;
+
+        $("connection").className =
+            "connection online";
+
+        text(
+            "connection",
+            "● Backend connected"
+        );
+
+        text(
+            "video-name",
+            state.run.video_name
+        );
+
+        text(
+            "camera-name",
+            state.run.camera_name
+        );
+
+        text(
+            "model-name",
+            state.run.model_name === "pretrained"
+                ? "Pretrained YOLO26n"
+                : "Fine-tuned YOLO26n"
+        );
+
+        // Completed session
+
+        if (state.run.status === "completed") {
+
+            showCompleted(state.run);
+
+        } else if (state.run.status === "failed") {
+
+            showFailed(
+                state.run.error ||
+                "This processing session failed."
+            );
+
+        } else if (
+            state.run.status === "processing"
+        ) {
+
+            showProcessing(true);
+
+            const result =
+                await waitForCompletion();
+
+            if (result.status === "completed") {
+
+                showCompleted(result);
+
+            } else {
+
+                showFailed(
+                    result.error ||
+                    "Processing did not complete."
+                );
+            }
+        }
+
+        // Pending session: load calibration
+
+        if (state.run.status === "pending") {
+
+            await loadPreview();
+
+        } else {
+
+            $("preview-empty").replaceChildren();
+
+            const heading =
+                document.createElement("strong");
+
+            heading.textContent =
+                "Calibration editing is closed";
+
+            const message =
+                document.createElement("p");
+
+            message.textContent =
+                "Create a new analysis session to change the gate.";
+
+            $("preview-empty").append(
+                heading,
+                message
+            );
+        }
+
+    } catch (error) {
+
+        stopTimer();
+
+        state.finished = true;
+
+        $("connection").className =
+            "connection offline";
+
+        text(
+            "connection",
+            "● Session unavailable"
+        );
+
+        notice(
+            `Unable to load session: ${error.message}`,
+            "error"
+        );
+
+        if (!state.run) {
+
+            $("workspace").hidden = true;
+
+            $("no-session").hidden = false;
+
+        } else {
+
+            text(
+                "processing-title",
+                "Unable to initialize session"
+            );
+
+            $("progress-track").hidden = true;
+        }
+
+    } finally {
+
+        setBusy(false);
+    }
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>

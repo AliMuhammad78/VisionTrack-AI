@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Project | VisionTrack</title>
+<link rel="icon" type="image/png" href="/static/assets/favicon.png">
+
+<style>
+
+/* ==============================
+   GLOBAL DESIGN
+============================== */
+
+:root {
+    --bg: #080f1d;
+    --surface: #111c30;
+    --surface-dark: #0b1526;
+    --border: #26364d;
+    --primary: #14b8a6;
+    --blue: #38bdf8;
+    --purple: #a78bfa;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #34d399;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    gap: 25px;
+    background: #080f1df5;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #17263d;
+    color: var(--text);
+    font-weight: 650;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.button:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.primary {
+    background: linear-gradient(
+        135deg, #0d9488, #0891b2
+    );
+    border-color: transparent;
+    color: white;
+}
+
+.primary:hover {
+    box-shadow: 0 8px 25px #14b8a633;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg, #2dd4bf, #38bdf8
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    min-height: 60vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 90px 7%;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 30%,
+            #115e5933,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 80% 40%,
+            #164e6355,
+            transparent 55%
+        );
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 80px);
+    letter-spacing: -3px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 780px;
+    color: var(--muted);
+    font-size: 18px;
+    margin: auto;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 32px;
+}
+
+.project-tag {
+    display: inline-block;
+    justify-self: center;
+    margin-bottom: 25px;
+    padding: 7px 18px;
+    background: #123c36;
+    border: 1px solid #24766a;
+    border-radius: 30px;
+    font-size: 12px;
+    color: #5eead4;
+}
+
+/* ==============================
+   COMMON SECTION STYLES
+============================== */
+
+.section {
+    max-width: 1450px;
+    margin: auto;
+    padding: 85px 7%;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    letter-spacing: -1px;
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.grid-three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.panel {
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.panel:hover {
+    border-color: #3b526e;
+}
+
+.panel h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.panel p {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.panel p + p {
+    margin-top: 15px;
+}
+
+.section-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+/* ==============================
+   PROJECT OVERVIEW
+============================== */
+
+.overview-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.overview-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg, #14b8a6, #38bdf8
+    );
+}
+
+.overview-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 750;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   OBJECTIVES
+============================== */
+
+.objective {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.objective-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #123c36;
+    border-radius: 12px;
+    color: #5eead4;
+    font-size: 17px;
+    font-weight: 750;
+    flex-shrink: 0;
+}
+
+.objective h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.objective p {
+    font-size: 13px;
+}
+
+/* ==============================
+   SYSTEM ARCHITECTURE
+============================== */
+
+.architecture {
+    padding: 45px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+}
+
+.arch-node {
+    max-width: 650px;
+    margin: auto;
+    padding: 23px;
+    text-align: center;
+    background: var(--surface-dark);
+    border: 1px solid #3b526e;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.arch-node:hover {
+    border-color: var(--primary);
+    background: #102b32;
+}
+
+.arch-node strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.arch-node small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.arch-node.frontend {
+    border-color: #24766a;
+    background: #10352e;
+}
+
+.arch-node.ai {
+    border-color: #6655a1;
+    background: #211d38;
+}
+
+.arch-arrow {
+    font-size: 28px;
+    color: var(--primary);
+    text-align: center;
+    padding: 8px;
+}
+
+.arch-branches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.arch-branches .arch-node {
+    width: 100%;
+}
+
+.arch-caption {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* ==============================
+   TECHNOLOGY STACK
+============================== */
+
+.tech-card {
+    position: relative;
+}
+
+.tech-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    background: #153650;
+    color: var(--blue);
+    font-size: 20px;
+    font-weight: 750;
+    border-radius: 13px;
+    margin-bottom: 20px;
+}
+
+.tech-card:nth-child(2n) .tech-icon {
+    background: #123c36;
+    color: #5eead4;
+}
+
+.tech-card:nth-child(3n) .tech-icon {
+    background: #31254b;
+    color: #c4b5fd;
+}
+
+.tech-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.tech-card p {
+    font-size: 14px;
+}
+
+.tech-link {
+    display: inline-block;
+    margin-top: 17px;
+    color: #5eead4;
+    font-size: 13px;
+}
+
+.tech-link:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   APPLICATION AREAS
+============================== */
+
+.application-card {
+    background: linear-gradient(
+        135deg, #111c30, #10292f
+    );
+}
+
+.application-card h3 {
+    margin-bottom: 12px;
+}
+
+.application-icon {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #153b3e;
+    color: #5eead4;
+    margin-bottom: 22px;
+}
+
+.application-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* ==============================
+   LIMITATIONS
+============================== */
+
+.limitations {
+    background: #0c1525;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.limit-item {
+    padding: 21px;
+    background: var(--surface-dark);
+    border-left: 3px solid #fbbf24;
+    border-radius: 7px;
+    margin-bottom: 17px;
+}
+
+.limit-item h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.limit-item p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.future .limit-item {
+    border-left-color: var(--primary);
+}
+
+/* ==============================
+   DEVELOPER PROFILE
+============================== */
+
+.developer-card {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    align-items: center;
+    gap: 50px;
+    padding: 45px;
+    background: linear-gradient(
+        130deg, #111c30, #102b32
+    );
+    border: 1px solid #2c5059;
+    border-radius: 22px;
+}
+
+.avatar {
+    width: 210px;
+    height: 210px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg, #134e4a, #164e63
+    );
+    border: 2px solid #2dd4bf;
+    box-shadow: 0 0 50px #14b8a619;
+    font-size: 65px;
+    font-weight: 750;
+    letter-spacing: -3px;
+    color: #99f6e4;
+}
+
+.developer-info h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.developer-role {
+    color: #5eead4;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.university {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.developer-description {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 700px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 23px 0;
+}
+
+.skill {
+    padding: 6px 12px;
+    border: 1px solid #315064;
+    background: var(--surface-dark);
+    color: #cbd5e1;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ==============================
+   FAQ SECTION
+============================== */
+
+.faq-list {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    gap: 15px;
+}
+
+details {
+    padding: 0 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+details[open] {
+    border-color: #24766a;
+}
+
+summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 22px 0;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "+";
+    color: var(--primary);
+    font-size: 24px;
+}
+
+details[open] summary::after {
+    content: "−";
+}
+
+details p {
+    color: var(--muted);
+    font-size: 14px;
+    padding-bottom: 23px;
+}
+
+/* ==============================
+   CALL TO ACTION
+============================== */
+
+.cta {
+    max-width: 1250px;
+    margin: 0 auto 85px;
+    padding: 65px 30px;
+    text-align: center;
+    background: linear-gradient(
+        130deg, #10352e, #152540
+    );
+    border: 1px solid #2c5059;
+    border-radius: 22px;
+}
+
+.cta h2 {
+    font-size: clamp(28px, 4vw, 43px);
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.cta-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    padding: 55px 7% 25px;
+    background: #060b14;
+    border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.footer-grid p,
+.footer-grid a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-links h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+}
+
+.copyright strong {
+    color: var(--primary);
+}
+
+/* ==============================
+   SCROLL ANIMATIONS
+============================== */
+
+.reveal.pending {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease,
+                transform 0.65s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1050px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .grid-three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .developer-card {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .avatar {
+        width: 170px;
+        height: 170px;
+        font-size: 50px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        position: relative;
+    }
+
+    .nav-links {
+        gap: 12px 20px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .grid-two,
+    .grid-three,
+    .developer-card,
+    .footer-grid,
+    .arch-branches {
+        grid-template-columns: 1fr;
+    }
+
+    .panel,
+    .architecture,
+    .developer-card {
+        padding: 22px;
+    }
+
+    .developer-info {
+        text-align: center;
+    }
+
+    .skills,
+    .profile-links {
+        justify-content: center;
+    }
+
+    .cta {
+        margin: 0 6% 55px;
+    }
+
+    .arch-node strong {
+        font-size: 16px;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal.pending {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ==============================
+     NAVIGATION
+============================== -->
+
+<header class="navbar">
+
+    <a href="/dashboard" class="logo">
+        Vision<span>Track</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="/dashboard">Home</a>
+
+        <a href="/static/analyze.html">Analyze Video</a>
+
+        <a href="/static/calibrate.html">Gate Calibration</a>
+
+        <a href="/static/results.html">Analytics</a>
+
+        <a href="/static/models.html">Model Lab</a>
+
+        <a href="/static/about.html"
+           class="active"
+           aria-current="page">
+            About
+        </a>
+
+    </nav>
+
+    <a href="/static/analyze.html" class="button primary">
+        Get Started &rarr;
+    </a>
+
+</header>
+
+
+<main>
+
+<!-- ==============================
+     HERO SECTION
+============================== -->
+
+<section class="hero">
+
+    <span class="project-tag">
+        Deep Learning Semester Project
+    </span>
+
+    <div class="eyebrow">
+        University of Gujrat / Computer Science
+    </div>
+
+    <h1>
+
+        The intelligence behind<br>
+
+        <span class="gradient-text">
+            VisionTrack.
+        </span>
+
+    </h1>
+
+    <p>
+        VisionTrack combines artificial intelligence,
+        computer vision and data analytics to transform
+        ordinary video recordings into structured
+        insights about pedestrian movement and
+        directional visitor traffic.
+    </p>
+
+    <div class="hero-actions">
+
+        <a href="#architecture" class="button primary">
+            Explore Architecture &darr;
+        </a>
+
+        <a href="#developer" class="button">
+            Meet the Developer
+        </a>
+
+    </div>
+
+</section>
+
+
+<hr class="section-divider">
+
+
+<!-- ==============================
+     PROJECT OVERVIEW
+============================== -->
+
+<section class="section">
+
+    <div class="section-heading reveal">
+
+        <div class="eyebrow">
+            Project background
+        </div>
+
+        <h2>
+            Understanding the problem
+        </h2>
+
+        <p>
+            Making recorded pedestrian movement
+            easier to measure, analyze and understand.
+        </p>
+
+    </div>
+
+    <div class="grid-two">
+
+        <article class="panel overview-card reveal">
+
+            <span class="overview-number">01</span>
+
+            <h3>Problem Statement</h3>
+
+            <p>
+                Manually monitoring video recordings
+                to count visitors entering and leaving
+                a location can be time-consuming,
+                repetitive and prone to human error.
+            </p>
+
+            <p>
+                Conventional surveillance recordings
+                provide visual information, but they
+                do not automatically produce structured
+                visitor statistics or directional
+                crossing records.
+            </p>
+
+        </article>
+
+
+        <article class="panel overview-card reveal">
+
+            <span class="overview-number">02</span>
+
+            <h3>Proposed Solution</h3>
+
+            <p>
+                VisionTrack uses deep learning to
+                detect people, track their movement
+                and identify directional crossings
+                through configurable virtual gates.
+            </p>
+
+            <p>
+                The system stores recorded events
+                in a database and presents results
+                through an interactive web interface,
+                including charts, snapshots and
+                downloadable reports.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     PROJECT OBJECTIVES
+============================== -->
+
+<section class="section" style="padding-top: 0;">
+
+    <div class="section-heading reveal">
+
+        <div class="eyebrow">
+            Research and engineering
+        </div>
+
+        <h2>Project objectives</h2>
+
+        <p>
+            Combining practical deep learning
+            experimentation with complete
+            application development.
+        </p>
+
+    </div>
+
+
+    <div class="grid-three">
+
+        <article class="panel objective reveal">
+
+            <div class="objective-icon">01</div>
+
+            <div>
+
+                <h3>Person Detection</h3>
+
+                <p>
+                    Detect pedestrians using a
+                    YOLO26n object detection model.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="panel objective reveal">
+
+            <div class="objective-icon">02</div>
+
+            <div>
+
+                <h3>Multi-object Tracking</h3>
+
+                <p>
+                    Associate pedestrian detections
+                    across successive video frames
+                    using BoT-SORT.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="panel objective reveal">
+
+            <div class="objective-icon">03</div>
+
+            <div>
+
+                <h3>Directional Counting</h3>
+
+                <p>
+                    Identify entries and exits using
+                    a direction-aware two-line
+                    virtual gate algorithm.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="panel objective reveal">
+
+            <div class="objective-icon">04</div>
+
+            <div>
+
+                <h3>Custom Model Training</h3>
+
+                <p>
+                    Prepare a custom pedestrian dataset
+                    and perform transfer learning
+                    through model fine-tuning.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="panel objective reveal">
+
+            <div class="objective-icon">05</div>
+
+            <div>
+
+                <h3>Performance Evaluation</h3>
+
+                <p>
+                    Compare pretrained and fine-tuned
+                    models using detection metrics
+                    and practical video experiments.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="panel objective reveal">
+
+            <div class="objective-icon">06</div>
+
+            <div>
+
+                <h3>Intelligent Analytics</h3>
+
+                <p>
+                    Convert crossing events into
+                    visual statistics, event histories
+                    and downloadable reports.
+                </p>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<hr class="section-divider">
+
+
+<!-- ==============================
+     SYSTEM ARCHITECTURE
+============================== -->
+
+<section class="section" id="architecture">
+
+    <div class="section-heading reveal">
+
+        <div class="eyebrow">
+            System design
+        </div>
+
+        <h2>
+            Inside the
+            <span class="gradient-text">
+                VisionTrack pipeline
+            </span>
+        </h2>
+
+        <p>
+            An integrated architecture connecting
+            the user interface, computer vision engine,
+            event storage and analytics.
+        </p>
+
+    </div>
+
+
+    <div class="architecture reveal">
+
+        <div class="arch-node frontend">
+
+            <strong>01 · Web Application</strong>
+
+            <small>
+                HTML5 · CSS3 · JavaScript
+            </small>
+
+        </div>
+
+        <div class="arch-arrow">&darr;</div>
+
+
+        <div class="arch-node">
+
+            <strong>02 · FastAPI Backend</strong>
+
+            <small>
+                Video upload · API communication
+                · Session management
+            </small>
+
+        </div>
+
+        <div class="arch-arrow">&darr;</div>
+
+
+        <div class="arch-node">
+
+            <strong>03 · Virtual Gate Calibration</strong>
+
+            <small>
+                Automatic suggestion · Manual drawing
+                · Camera configuration
+            </small>
+
+        </div>
+
+        <div class="arch-arrow">&darr;</div>
+
+
+        <div class="arch-branches">
+
+            <div class="arch-node ai">
+
+                <strong>Pretrained YOLO26n</strong>
+
+                <small>
+                    Default detection model
+                </small>
+
+            </div>
+
+
+            <div class="arch-node ai">
+
+                <strong>Fine-tuned YOLO26n</strong>
+
+                <small>
+                    Custom experimental model
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="arch-arrow">&darr;</div>
+
+
+        <div class="arch-node">
+
+            <strong>04 · BoT-SORT Tracking</strong>
+
+            <small>
+                Tracking identities and pedestrian trajectories
+            </small>
+
+        </div>
+
+        <div class="arch-arrow">&darr;</div>
+
+
+        <div class="arch-node">
+
+            <strong>05 · GateCounter Engine</strong>
+
+            <small>
+                Direction-aware crossing detection
+                · Entry and exit counting
+            </small>
+
+        </div>
+
+        <div class="arch-arrow">&darr;</div>
+
+
+        <div class="arch-branches">
+
+            <div class="arch-node">
+
+                <strong>SQLite Database</strong>
+
+                <small>
+                    Processing sessions · Crossing events
+                    · Snapshot references
+                </small>
+
+            </div>
+
+
+            <div class="arch-node">
+
+                <strong>Media Output</strong>
+
+                <small>
+                    Processed recordings · Event snapshots
+                    · Browser-compatible video
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="arch-arrow">&darr;</div>
+
+
+        <div class="arch-node frontend">
+
+            <strong>06 · Visitor Analytics Dashboard</strong>
+
+            <small>
+                Statistics · Charts · Event history
+                · Video playback · CSV export
+            </small>
+
+        </div>
+
+        <p class="arch-caption">
+
+            Simplified system architecture.
+            The selected detection model is used for
+            pedestrian inference and trajectory-based
+            gate suggestions.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     TECHNOLOGY STACK
+============================== -->
+
+<section class="section" style="padding-top: 0;">
+
+    <div class="section-heading reveal">
+
+        <div class="eyebrow">
+            Technology stack
+        </div>
+
+        <h2>Built with modern technologies</h2>
+
+        <p>
+            A combination of deep learning frameworks,
+            computer vision libraries and web technologies.
+        </p>
+
+    </div>
+
+
+    <div class="grid-three">
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">PY</div>
+
+            <h3>Python</h3>
+
+            <p>
+                Core programming language for
+                model training, video processing,
+                analytics and backend development.
+            </p>
+
+            <a href="https://www.python.org/"
+               target="_blank"
+               rel="noopener"
+               class="tech-link">
+
+                Official Website &rarr;
+
+            </a>
+
+        </article>
+
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">YO</div>
+
+            <h3>YOLO26n</h3>
+
+            <p>
+                Lightweight deep learning object
+                detector used for pedestrian detection
+                and custom fine-tuning experiments.
+            </p>
+
+            <a href="https://docs.ultralytics.com/"
+               target="_blank"
+               rel="noopener"
+               class="tech-link">
+
+                Documentation &rarr;
+
+            </a>
+
+        </article>
+
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">BT</div>
+
+            <h3>BoT-SORT</h3>
+
+            <p>
+                Multi-object tracking algorithm used
+                to associate detected pedestrians
+                across successive video frames.
+            </p>
+
+            <a href="https://github.com/NirAharon/BoT-SORT"
+               target="_blank"
+               rel="noopener"
+               class="tech-link">
+
+                GitHub Repository &rarr;
+
+            </a>
+
+        </article>
+
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">PT</div>
+
+            <h3>PyTorch</h3>
+
+            <p>
+                Deep learning framework supporting
+                neural network fine-tuning and
+                GPU-accelerated model inference.
+            </p>
+
+            <a href="https://pytorch.org/"
+               target="_blank"
+               rel="noopener"
+               class="tech-link">
+
+                Official Website &rarr;
+
+            </a>
+
+        </article>
+
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">CV</div>
+
+            <h3>OpenCV</h3>
+
+            <p>
+                Computer vision library used for
+                video decoding, frame extraction,
+                annotations and snapshot generation.
+            </p>
+
+            <a href="https://opencv.org/"
+               target="_blank"
+               rel="noopener"
+               class="tech-link">
+
+                Official Website &rarr;
+
+            </a>
+
+        </article>
+
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">API</div>
+
+            <h3>FastAPI</h3>
+
+            <p>
+                Python web framework connecting
+                the frontend interface with
+                the video processing engine.
+            </p>
+
+            <a href="/docs" class="tech-link">
+
+                Explore VisionTrack API &rarr;
+
+            </a>
+
+        </article>
+
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">DB</div>
+
+            <h3>SQLite</h3>
+
+            <p>
+                Lightweight relational database
+                storing processing sessions and
+                directional crossing events.
+            </p>
+
+            <a href="https://www.sqlite.org/"
+               target="_blank"
+               rel="noopener"
+               class="tech-link">
+
+                Official Website &rarr;
+
+            </a>
+
+        </article>
+
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">FF</div>
+
+            <h3>FFmpeg</h3>
+
+            <p>
+                Media processing utility used
+                to convert processed recordings
+                into browser-compatible video.
+            </p>
+
+            <a href="https://ffmpeg.org/"
+               target="_blank"
+               rel="noopener"
+               class="tech-link">
+
+                Official Website &rarr;
+
+            </a>
+
+        </article>
+
+
+        <article class="panel tech-card reveal">
+
+            <div class="tech-icon">WEB</div>
+
+            <h3>HTML, CSS &amp; JavaScript</h3>
+
+            <p>
+                Responsive web interface, interactive
+                charts, gate drawing, video playback
+                and backend communication.
+            </p>
+
+            <a href="https://developer.mozilla.org/"
+               target="_blank"
+               rel="noopener"
+               class="tech-link">
+
+                Web Documentation &rarr;
+
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<hr class="section-divider">
+
+
+<!-- ==============================
+     APPLICATION AREAS
+============================== -->
+
+<section class="section">
+
+    <div class="section-heading reveal">
+
+        <div class="eyebrow">
+            Potential applications
+        </div>
+
+        <h2>Computer vision for real-world spaces</h2>
+
+        <p>
+            VisionTrack demonstrates an approach
+            that could support pedestrian traffic
+            analysis in different environments.
+        </p>
+
+    </div>
+
+
+    <div class="grid-three">
+
+        <article class="panel application-card reveal">
+
+            <div class="application-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M3 10L5 3H19L21 10"/>
+                    <path d="M3 10H21"/>
+                    <path d="M5 10V21H19V10"/>
+                    <path d="M9 21V14H15V21"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Retail Stores</h3>
+
+            <p>
+                Analyze customer entries, exits
+                and visitor traffic patterns from
+                fixed-camera recordings.
+            </p>
+
+        </article>
+
+
+        <article class="panel application-card reveal">
+
+            <div class="application-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <rect x="3" y="3"
+                          width="18" height="18" rx="2"/>
+
+                    <path d="M8 3V21M16 3V21"/>
+                    <path d="M3 9H21M3 15H21"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Shopping Malls</h3>
+
+            <p>
+                Study pedestrian movement through
+                selected corridors, passages
+                and monitored entrances.
+            </p>
+
+        </article>
+
+
+        <article class="panel application-card reveal">
+
+            <div class="application-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <path d="M2 8L12 3L22 8L12 13Z"/>
+                    <path d="M5 10V17L12 21L19 17V10"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Educational Institutions</h3>
+
+            <p>
+                Explore pedestrian flow around
+                campus entrances and designated
+                university facilities.
+            </p>
+
+        </article>
+
+
+        <article class="panel application-card reveal">
+
+            <div class="application-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <rect x="3" y="3"
+                          width="18" height="18" rx="3"/>
+
+                    <path d="M12 6V18M6 12H18"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Healthcare Facilities</h3>
+
+            <p>
+                Examine aggregate pedestrian
+                crossings in designated areas,
+                subject to appropriate privacy
+                and access controls.
+            </p>
+
+        </article>
+
+
+        <article class="panel application-card reveal">
+
+            <div class="application-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <rect x="4" y="3"
+                          width="16" height="15" rx="3"/>
+
+                    <path d="M4 11H20M8 18L5 22M16 18L19 22"/>
+
+                    <circle cx="8" cy="15" r="1"/>
+                    <circle cx="16" cy="15" r="1"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Transport Facilities</h3>
+
+            <p>
+                Investigate directional pedestrian
+                movement around station entrances
+                and controlled access passages.
+            </p>
+
+        </article>
+
+
+        <article class="panel application-card reveal">
+
+            <div class="application-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+
+                    <circle cx="8" cy="7" r="3"/>
+                    <circle cx="17" cy="9" r="2.5"/>
+
+                    <path d="M2 21V17Q2 12 8 12Q14 12 14 17V21"/>
+                    <path d="M15 14Q22 13 22 19V21"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Event Venues</h3>
+
+            <p>
+                Review visitor movement through
+                selected event entrances and exits
+                to support traffic analysis.
+            </p>
+
+        </article>
+
+    </div>
+
+    <p class="arch-caption">
+
+        These are potential applications,
+        not claims of validated commercial deployment.
+
+    </p>
+
+</section>
+
+
+ 
+
+<!-- ==============================
+     DEVELOPER PROFILE
+============================== -->
+
+<section class="section" id="developer">
+
+    <div class="section-heading reveal">
+
+        <div class="eyebrow">
+            Behind the project
+        </div>
+
+        <h2>Meet the developer</h2>
+
+        <p>
+            Combining academic knowledge with
+            practical artificial intelligence
+            and software engineering.
+        </p>
+
+    </div>
+
+
+    <article class="developer-card reveal">
+
+        <div class="avatar" aria-label="Developer initials">
+
+            MAS
+
+        </div>
+
+
+        <div class="developer-info">
+
+            <div class="eyebrow">
+                Designer &amp; Developer
+            </div>
+
+            <h2>Muhammad Ali Saagar</h2>
+
+            <div class="developer-role">
+
+                AI/ML Developer · Computer Science Student
+
+            </div>
+
+            <div class="university">
+
+                University of Gujrat, Pakistan
+
+            </div>
+
+            <p class="developer-description">
+
+                A final-year Computer Science student
+                with interests in artificial intelligence,
+                machine learning, deep learning,
+                data science and practical AI application
+                development.
+
+                VisionTrack was developed as a deep
+                learning semester project to explore
+                the complete workflow, from dataset
+                preparation and model training to
+                application deployment and visual analytics.
+
+            </p>
+
+
+            <div class="skills">
+
+                <span class="skill">Python</span>
+
+                <span class="skill">Machine Learning</span>
+
+                <span class="skill">Deep Learning</span>
+
+                <span class="skill">Computer Vision</span>
+
+                <span class="skill">Data Science</span>
+
+                <span class="skill">FastAPI</span>
+
+                <span class="skill">PyTorch</span>
+
+            </div>
+
+
+            <div class="profile-links">
+
+                <a href="https://github.com/AliMuhammad78"
+                   target="_blank"
+                   rel="noopener"
+                   class="button primary">
+
+                    GitHub Profile &rarr;
+
+                </a>
+
+                <a href="/static/models.html"
+                   class="button">
+
+                    Explore My Research
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- ==============================
+     RESPONSIBLE AI
+============================== -->
+
+<section class="section" style="padding-top: 0;">
+
+    <article class="panel reveal">
+
+        <div class="eyebrow">
+            Responsible AI
+        </div>
+
+        <h3>Privacy and responsible use</h3>
+
+        <p>
+            VisionTrack is designed to analyze
+            pedestrian movement rather than identify
+            individuals by name. Tracking IDs are
+            temporary identifiers associated with
+            individual video processing sessions.
+        </p>
+
+        <p>
+            Recorded footage and event snapshots
+            may contain identifiable people.
+            Users should obtain appropriate permissions,
+            protect stored recordings and follow
+            applicable privacy requirements.
+        </p>
+
+        <p>
+            The current application is a local academic
+            prototype and should not be exposed publicly
+            without appropriate authentication,
+            access controls and security measures.
+        </p>
+
+    </article>
+
+</section>
+
+
+<!-- ==============================
+     FREQUENTLY ASKED QUESTIONS
+============================== -->
+
+<section class="section" style="padding-top: 0;">
+
+    <div class="section-heading reveal">
+
+        <div class="eyebrow">
+            Frequently asked questions
+        </div>
+
+        <h2>Understanding VisionTrack</h2>
+
+    </div>
+
+
+    <div class="faq-list reveal">
+
+        <details>
+
+            <summary>
+                What is VisionTrack?
+            </summary>
+
+            <p>
+                VisionTrack is a deep learning-based
+                visitor tracking and analytics
+                application that detects pedestrians,
+                tracks their movement and records
+                directional virtual gate crossings.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Why does VisionTrack offer two models?
+            </summary>
+
+            <p>
+                The pretrained model provides a baseline,
+                while the custom fine-tuned model
+                demonstrates transfer learning on a
+                project-specific pedestrian dataset.
+                Users can select either model
+                for video processing.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Did fine-tuning improve performance?
+            </summary>
+
+            <p>
+                Fine-tuning slightly improved precision,
+                but recall and mAP decreased on our
+                validation dataset. The pretrained
+                model was selected as the preferred
+                default based on current experimental
+                results. The Model Laboratory presents
+                the complete comparison.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                How are entries and exits counted?
+            </summary>
+
+            <p>
+                Two virtual lines define a monitored
+                passage. A valid tracked movement
+                from the outer line A to the inner
+                line B is counted as an entry.
+                Movement in the opposite direction
+                is counted as an exit.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Does VisionTrack recognize people's identities?
+            </summary>
+
+            <p>
+                No facial recognition or named identity
+                recognition is implemented.
+                BoT-SORT assigns temporary tracking IDs
+                to associate pedestrian detections
+                across video frames.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Can VisionTrack calculate occupancy?
+            </summary>
+
+            <p>
+                The system currently reports net visitor
+                flow, calculated as entries minus exits.
+                Reliable occupancy estimation also
+                requires known initial occupancy
+                and accurate monitoring of all relevant
+                entrances and exits.
+            </p>
+
+        </details>
+
+
+        <details>
+
+            <summary>
+                Can VisionTrack work offline?
+            </summary>
+
+            <p>
+                The core application is designed
+                to run locally. Once the required
+                dependencies, model weights and tracker
+                assets are available, video processing
+                and dashboard functionality do not
+                require external web services.
+                External resource links require internet
+                access.
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+<!-- ==============================
+     CALL TO ACTION
+============================== -->
+
+<section class="cta reveal">
+
+    <h2>Experience VisionTrack in action.</h2>
+
+    <p>
+        Explore the research or start analyzing
+        your own video recording.
+    </p>
+
+    <div class="cta-actions">
+
+        <a href="/static/analyze.html"
+           class="button primary">
+
+            Start Video Analysis &rarr;
+
+        </a>
+
+        <a href="/static/models.html"
+           class="button">
+
+            Explore Model Laboratory
+
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ==============================
+     FOOTER
+============================== -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="logo">
+
+                Vision<span>Track</span>
+
+            </div>
+
+            <p style="margin-top: 14px; max-width: 380px;">
+
+                An intelligent visitor tracking and
+                analytics platform developed as
+                a deep learning semester project
+                at the University of Gujrat.
+
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Explore</h3>
+
+            <a href="/dashboard">Home</a>
+
+            <a href="/static/analyze.html">
+                Video Analysis
+            </a>
+
+            <a href="/static/calibrate.html">
+                Gate Calibration
+            </a>
+
+            <a href="/static/results.html">
+                Visitor Analytics
+            </a>
+
+            <a href="/static/models.html">
+                Model Laboratory
+            </a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Resources</h3>
+
+            <a href="#architecture">
+                System Architecture
+            </a>
+
+            <a href="#developer">
+                Developer Profile
+            </a>
+
+            <a href="/docs">
+                API Documentation
+            </a>
+
+            <a href="https://github.com/AliMuhammad78"
+               target="_blank"
+               rel="noopener">
+
+                GitHub Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        <span>
+
+            &copy; 2026 VisionTrack.
+            Academic Project.
+
+        </span>
+
+        <span>
+
+            Designed &amp; Developed by
+
+            <strong>Muhammad Ali Saagar</strong>
+
+            · University of Gujrat
+
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+
+<script>
+
+"use strict";
+
+/* SCROLL REVEAL ANIMATION */
+
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (
+    !reduceMotion &&
+    "IntersectionObserver" in window
+) {
+
+    const observer = new IntersectionObserver(
+
+        entries => {
+
+            for (const entry of entries) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        "visible"
+                    );
+
+                    observer.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            }
+
+        },
+
+        {
+            threshold: 0.08
+        }
+
+    );
+
+    document.querySelectorAll(".reveal")
+        .forEach(element => {
+
+            element.classList.add("pending");
+
+            observer.observe(element);
+
+        });
+
+}
+
+
+/* FAQ ACCORDION */
+
+const questions = document.querySelectorAll(
+    ".faq-list details"
+);
+
+questions.forEach(question => {
+
+    question.addEventListener("toggle", () => {
+
+        if (!question.open) return;
+
+        questions.forEach(other => {
+
+            if (other !== question) {
+
+                other.open = false;
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

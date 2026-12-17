@@ -1,0 +1,3 @@
+experiment,processed_frames,entries,exits,distinct_ids,tracked_observations,disappearances,reappearances,empty_frames,processing_seconds,processing_fps
+baseline_0_8,601,0,3,30,3945,54,30,2,44.98,13.36
+updated_0_65,601,0,3,39,3909,80,47,2,35.95,16.72

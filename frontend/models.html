@@ -1,0 +1,3754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Model Laboratory | VisionTrack</title>
+<link rel="icon" type="image/png" href="/static/assets/favicon.png">
+
+<style>
+
+/* ==============================
+   GLOBAL DESIGN
+============================== */
+
+:root {
+    --bg: #080f1d;
+    --surface: #111c30;
+    --surface-dark: #0b1526;
+    --border: #26364d;
+    --primary: #14b8a6;
+    --blue: #38bdf8;
+    --purple: #a78bfa;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fbbf24;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    gap: 25px;
+    background: #080f1df5;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 24px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #17263d;
+    color: var(--text);
+    font-weight: 650;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.button:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.primary {
+    background: linear-gradient(
+        135deg, #0d9488, #0891b2
+    );
+    color: white;
+    border-color: transparent;
+}
+
+.primary:hover {
+    box-shadow: 0 8px 25px #14b8a633;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    padding: 85px 7% 65px;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 20%,
+            #115e5933,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 80% 30%,
+            #312e8155,
+            transparent 50%
+        );
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 75px);
+    letter-spacing: -2.5px;
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg, #2dd4bf, #38bdf8, #a78bfa
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.research-tag {
+    display: inline-block;
+    padding: 7px 16px;
+    margin-bottom: 24px;
+    background: #123c36;
+    border: 1px solid #24766a;
+    color: #5eead4;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+/* ==============================
+   MAIN LAYOUT
+============================== */
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 30px 90px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    min-width: 0;
+    box-shadow: 0 15px 40px #0002;
+}
+
+.panel h2 {
+    font-size: 25px;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    margin: 35px 0 25px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    letter-spacing: -0.5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.grid-three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* ==============================
+   RESEARCH METRIC CARDS
+============================== */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.metric {
+    padding: 27px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.metric:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.metric span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 43px;
+    color: #5eead4;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    margin: 8px 0;
+}
+
+.metric small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==============================
+   INTERACTIVE TABS
+============================== */
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    flex: 1;
+    min-width: 170px;
+    padding: 14px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+    background: transparent;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.tab:hover {
+    background: #17263d;
+    color: white;
+}
+
+.tab.active {
+    background: #134e4a;
+    color: #5eead4;
+    border-color: #24766a;
+}
+
+.tab-panel {
+    animation: appear 0.4s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   DATASET VISUALIZATION
+============================== */
+
+.dataset-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 25px 0;
+}
+
+.donut {
+    width: 225px;
+    height: 225px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #14b8a6 0% 60.4743%,
+        #38bdf8 60.4743% 80.2372%,
+        #a78bfa 80.2372% 100%
+    );
+    display: grid;
+    place-items: center;
+}
+
+.donut-center {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-center strong {
+    font-size: 45px;
+    line-height: 1.3;
+}
+
+.donut-center small {
+    color: var(--muted);
+}
+
+.dataset-legend {
+    width: 100%;
+    display: grid;
+    gap: 12px;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 18px;
+    background: var(--surface-dark);
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.teal-dot {
+    background: var(--primary);
+}
+
+.blue-dot {
+    background: var(--blue);
+}
+
+.purple-dot {
+    background: var(--purple);
+}
+
+/* ==============================
+   DATA TABLES
+============================== */
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+th {
+    background: var(--surface-dark);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+th,
+td {
+    padding: 17px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background: #17263d;
+}
+
+td {
+    font-variant-numeric: tabular-nums;
+}
+
+.positive {
+    color: var(--green);
+}
+
+.negative {
+    color: var(--red);
+}
+
+.highlight {
+    color: var(--blue);
+}
+
+/* ==============================
+   DATASET PREPARATION WORKFLOW
+============================== */
+
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pipeline-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 13px;
+}
+
+.pipeline-card strong {
+    display: block;
+    color: var(--primary);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.pipeline-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.pipeline-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ==============================
+   TRAINING CONFIGURATION
+============================== */
+
+.config-list {
+    display: grid;
+    gap: 3px;
+}
+
+.config-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.config-row span {
+    color: var(--muted);
+}
+
+.config-row strong {
+    text-align: right;
+}
+
+/* ==============================
+   TRAINING GRAPHS
+============================== */
+
+.training-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background: white;
+    cursor: zoom-in;
+}
+
+.graph-placeholder {
+    background: var(--surface-dark);
+    border: 1px dashed #3b526e;
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+.graph-placeholder code {
+    color: #5eead4;
+    overflow-wrap: anywhere;
+}
+
+.graph-caption {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 20px;
+    background: #26364d;
+    overflow: hidden;
+    margin: 20px 0 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 96%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg, #14b8a6, #38bdf8
+    );
+}
+
+.training-status {
+    background: #10352e;
+    border: 1px solid #206253;
+    border-radius: 10px;
+    padding: 18px;
+    color: #5eead4;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+/* ==============================
+   MODEL COMPARISON CARDS
+============================== */
+
+.model-card {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.model-card.pretrained {
+    border-top: 3px solid var(--blue);
+}
+
+.model-card.finetuned {
+    border-top: 3px solid var(--purple);
+}
+
+.model-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #153650;
+    color: var(--blue);
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.finetuned .model-icon {
+    background: #31254b;
+    color: var(--purple);
+}
+
+.model-card h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.model-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.tag {
+    display: inline-block;
+    background: #134e4a;
+    color: #5eead4;
+    font-size: 11px;
+    padding: 6px 11px;
+    border-radius: 6px;
+}
+
+.tag.custom {
+    background: #31254b;
+    color: #c4b5fd;
+}
+
+/* ==============================
+   COMPARISON BAR CHART
+============================== */
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 22px 0 30px;
+}
+
+.chart-group {
+    margin-bottom: 28px;
+}
+
+.chart-group h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: 95px minmax(0, 1fr) 70px;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.bar-row span {
+    color: var(--muted);
+}
+
+.bar-track {
+    height: 22px;
+    background: #26364d;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: 0;
+    border-radius: 5px;
+    transition: width 0.8s ease;
+}
+
+.bar.pretrained {
+    background: linear-gradient(
+        90deg, #0369a1, #38bdf8
+    );
+}
+
+.bar.finetuned {
+    background: linear-gradient(
+        90deg, #6d28d9, #a78bfa
+    );
+}
+
+.bar-row strong {
+    font-size: 13px;
+    text-align: right;
+}
+
+.chart-scale {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0 84px 0 109px;
+}
+
+/* ==============================
+   RESEARCH FINDINGS
+============================== */
+
+.finding {
+    padding: 22px;
+    background: var(--surface-dark);
+    border-left: 3px solid var(--primary);
+    border-radius: 7px;
+    margin-bottom: 17px;
+}
+
+.finding h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.finding p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.finding.warning {
+    border-left-color: var(--yellow);
+}
+
+.finding.purple {
+    border-left-color: var(--purple);
+}
+
+.recommendation {
+    padding: 30px;
+    background: linear-gradient(
+        130deg, #10352e, #111c30
+    );
+    border: 1px solid #275a54;
+    border-radius: 16px;
+    margin-top: 28px;
+}
+
+.recommendation h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.recommendation p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* ==============================
+   IMAGE VIEWER
+============================== */
+
+dialog {
+    width: min(1200px, 95vw);
+    max-height: 95vh;
+    margin: auto;
+    padding: 22px;
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--text);
+}
+
+dialog::backdrop {
+    background: #000d;
+    backdrop-filter: blur(5px);
+}
+
+.dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+dialog img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: white;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    padding: 55px 7% 25px;
+    background: #060b14;
+    border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.footer-grid p,
+.footer-grid a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-links h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+}
+
+.copyright strong {
+    color: var(--primary);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1050px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-three,
+    .pipeline {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-two {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        position: relative;
+    }
+
+    .nav-links {
+        gap: 12px 20px;
+    }
+
+    .container {
+        padding: 0 15px 50px;
+    }
+
+    .hero {
+        padding: 50px 7% 35px;
+    }
+
+    .panel,
+    .metric,
+    .model-card {
+        padding: 20px;
+    }
+
+    .metric strong {
+        font-size: 33px;
+    }
+
+    .grid-three,
+    .pipeline,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bar-row {
+        grid-template-columns: 68px minmax(0, 1fr) 55px;
+        gap: 8px;
+    }
+
+    .chart-scale {
+        margin: 0 63px 0 76px;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+
+/* ==============================
+   INDEPENDENT TESTING
+============================== */
+
+.test-graph-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 16px;
+    background: var(--surface-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.test-graph-toolbar label {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.test-graph-toolbar select {
+    padding: 11px 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.test-graph-toolbar select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.test-image-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.zoomable {
+    cursor: zoom-in;
+    transition: box-shadow 0.25s;
+}
+
+.zoomable:hover {
+    box-shadow: 0 0 0 2px var(--primary);
+}
+
+#testing-panel .panel {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 650px) {
+
+    .test-graph-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .test-graph-toolbar select {
+        width: 100%;
+    }
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="/dashboard" class="logo">
+        Vision<span>Track</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="/dashboard">Home</a>
+
+        <a href="/static/analyze.html">Analyze Video</a>
+
+        <a href="/static/calibrate.html">Gate Calibration</a>
+
+        <a href="/static/results.html">Analytics</a>
+
+        <a href="/static/models.html"
+           class="active"
+           aria-current="page">
+            Model Lab
+        </a>
+
+        <a href="/static/about.html">About</a>
+
+    </nav>
+
+    <a href="/static/analyze.html" class="button primary">
+        Launch Analysis &rarr;
+    </a>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <span class="research-tag">
+        Deep Learning Research &amp; Experimentation
+    </span>
+
+    <div class="eyebrow">
+        VisionTrack / Model Laboratory
+    </div>
+
+    <h1>
+        Beyond detection.<br>
+
+        <span class="gradient-text">
+            Learning through experiments.
+        </span>
+    </h1>
+
+    <p>
+        Explore the research, dataset engineering,
+        custom model training and comparative evaluation
+        behind VisionTrack's intelligent visitor
+        tracking system.
+    </p>
+
+</section>
+
+
+<div class="container">
+
+    <!-- RESEARCH OVERVIEW -->
+
+    <section class="metrics">
+
+        <article class="metric">
+
+            <span>Custom Dataset</span>
+
+            <strong data-count="506">506</strong>
+
+            <small>Training, validation and test frames</small>
+
+        </article>
+
+        <article class="metric">
+
+            <span>Person Annotations</span>
+
+            <strong data-count="3281">3,281</strong>
+
+            <small>YOLO bounding-box labels</small>
+
+        </article>
+
+        <article class="metric">
+
+            <span>Training Epochs</span>
+
+            <strong data-count="48">48</strong>
+
+            <small>Completed before early stopping</small>
+
+        </article>
+
+        <article class="metric">
+
+            <span>Best Checkpoint</span>
+
+            <strong data-count="33">33</strong>
+
+            <small>Best performing training epoch</small>
+
+        </article>
+
+    </section>
+
+
+    <!-- LABORATORY TABS -->
+
+    <div class="tabs"
+         role="tablist"
+         aria-label="Research sections">
+
+        <button class="tab active"
+                id="tab-dataset"
+                role="tab"
+                aria-controls="dataset-panel"
+                aria-selected="true"
+                data-tab="dataset">
+            Dataset Engineering
+        </button>
+
+        <button class="tab"
+                id="tab-training"
+                role="tab"
+                aria-controls="training-panel"
+                aria-selected="false"
+                tabindex="-1"
+                data-tab="training">
+            Model Training
+        </button>
+
+        <button class="tab"
+                id="tab-comparison"
+                role="tab"
+                aria-controls="comparison-panel"
+                aria-selected="false"
+                tabindex="-1"
+                data-tab="comparison">
+            Performance Comparison
+        </button>
+
+
+        <button class="tab"
+                id="tab-testing"
+                role="tab"
+                aria-controls="testing-panel"
+                aria-selected="false"
+                tabindex="-1"
+                data-tab="testing">
+            Independent Testing
+        </button>
+
+        <button class="tab"
+                id="tab-findings"
+                role="tab"
+                aria-controls="findings-panel"
+                aria-selected="false"
+                tabindex="-1"
+                data-tab="findings">
+            Research Findings
+        </button>
+
+    </div>
+
+
+    <!-- ==============================
+         TAB 1: DATASET ENGINEERING
+    ============================== -->
+
+    <section id="dataset-panel"
+             class="tab-panel"
+             role="tabpanel"
+             aria-labelledby="tab-dataset">
+
+        <div class="grid-two">
+
+            <article class="panel">
+
+                <div class="eyebrow">Custom dataset</div>
+
+                <h2>Dataset distribution</h2>
+
+                <p class="description">
+                    506 frames extracted from 13 video sources.
+                    Training, validation and testing datasets
+                    are separated by source video.
+                </p>
+
+                <div class="dataset-visual">
+
+                    <div class="donut"
+                         role="img"
+                         aria-label="306 training, 100 validation and 100 test images">
+
+                        <div class="donut-center">
+
+                            <strong>506</strong>
+
+                            <small>Total Video Frames</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dataset-legend">
+
+                        <div class="legend-row">
+
+                            <span>
+                                <i class="dot teal-dot"></i>
+                                Training Video Frames
+                            </span>
+
+                            <strong>306 · 60.47%</strong>
+
+                        </div>
+
+                        <div class="legend-row">
+
+                            <span>
+                                <i class="dot blue-dot"></i>
+                                Validation Video Frames
+                            </span>
+
+                            <strong>100 · 19.76%</strong>
+
+                        </div>
+
+                        <div class="legend-row">
+
+                            <span>
+                                <i class="dot purple-dot"></i>
+                                Testing Video Frames
+                            </span>
+
+                            <strong>100 · 19.76%</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="panel">
+
+                <div class="eyebrow">
+                    Dataset integrity
+                </div>
+
+                <h2>Annotation statistics</h2>
+
+                <p class="description">
+                    Model-assisted annotations were reviewed
+                    before structural validation.
+                </p>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Metric</th>
+                                <th>Train</th>
+                                <th>Val</th><th>Test</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>Video Frames</td>
+                                <td>306</td>
+                                <td>100</td>
+                            <td>100</td>
+</tr>
+
+                            <tr>
+                                <td>Person boxes</td>
+                                <td>1,874</td>
+                                <td>294</td>
+                            <td>1,113</td>
+</tr>
+
+                            <tr>
+                                <td>Empty labels</td>
+                                <td>9</td>
+                                <td>27</td>
+                            <td>2</td>
+</tr>
+
+                            <tr>
+                                <td>Missing labels</td>
+                                <td class="positive">0</td>
+                                <td class="positive">0</td>
+                            <td>0</td>
+</tr>
+
+                            <tr>
+                                <td>Invalid labels</td>
+                                <td class="positive">0</td>
+                                <td class="positive">0</td>
+                            <td>0</td>
+</tr>
+
+                            <tr>
+                                <td>Classes</td>
+                                <td>1</td>
+                                <td>1</td>
+                            <td>1</td>
+</tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="training-status">
+                    ✓ Dataset integrity check passed
+                </div>
+
+                <p class="graph-caption">
+                    The integrity check verifies label structure,
+                    not independent annotation accuracy.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <!-- DATA PREPARATION PIPELINE -->
+
+        <div class="section-heading">
+
+            <div class="eyebrow">Methodology</div>
+
+            <h2>Dataset preparation pipeline</h2>
+
+            <p>
+                From raw video recordings to a
+                structured object detection dataset.
+            </p>
+
+        </div>
+
+        <div class="pipeline">
+
+            <article class="pipeline-card">
+
+                <strong>01</strong>
+
+                <h3>Video Collection</h3>
+
+                <p>
+                    Seven videos collected for training and validation.
+                    Six additional videos collected for testing.
+                </p>
+
+            </article>
+
+            <article class="pipeline-card">
+
+                <strong>02</strong>
+
+                <h3>Video Inspection</h3>
+
+                <p>
+                    FPS, resolution, duration and
+                    pedestrian activity examined.
+                </p>
+
+            </article>
+
+            <article class="pipeline-card">
+
+                <strong>03</strong>
+
+                <h3>Frame Extraction</h3>
+
+                <p>
+                    Selected frames extracted while
+                    limiting repetitive empty scenes.
+                </p>
+
+            </article>
+
+            <article class="pipeline-card">
+
+                <strong>04</strong>
+
+                <h3>Automatic Annotation</h3>
+
+                <p>
+                    Pretrained YOLO26n generated initial
+                    person bounding-box annotations.
+                </p>
+
+            </article>
+
+            <article class="pipeline-card">
+
+                <strong>05</strong>
+
+                <h3>Annotation Review</h3>
+
+                <p>
+                    Training, validation and test annotations
+                    reviewed using MakeSense AI.
+                </p>
+
+            </article>
+
+            <article class="pipeline-card">
+
+                <strong>06</strong>
+
+                <h3>Dataset Validation</h3>
+
+                <p>
+                    Image-label correspondence, class IDs
+                    and normalized coordinates verified.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         TAB 2: MODEL TRAINING
+    ============================== -->
+
+    <section id="training-panel"
+             class="tab-panel"
+             role="tabpanel"
+             aria-labelledby="tab-training"
+             hidden>
+
+        <div class="grid-two">
+
+            <article class="panel">
+
+                <div class="eyebrow">
+                    Transfer learning
+                </div>
+
+                <h2>Training configuration</h2>
+
+                <p class="description">
+                    Custom fine-tuning of pretrained
+                    YOLO26n model weights.
+                </p>
+
+                <div class="config-list">
+
+                    <div class="config-row">
+                        <span>Base model</span>
+                        <strong>YOLO26n</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Maximum epochs</span>
+                        <strong>50</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Batch size</span>
+                        <strong>8</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Image size</span>
+                        <strong>640 × 640</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Optimizer</span>
+                        <strong>AdamW</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Initial learning rate</span>
+                        <strong>0.001</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Weight decay</span>
+                        <strong>0.0005</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Early stopping patience</span>
+                        <strong>15 epochs</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Mixed precision</span>
+                        <strong>Enabled</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Random seed</span>
+                        <strong>42</strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="panel">
+
+                <div class="eyebrow">
+                    Training environment
+                </div>
+
+                <h2>GPU training summary</h2>
+
+                <p class="description">
+                    Local deep learning training
+                    accelerated using NVIDIA CUDA.
+                </p>
+
+                <div class="config-list">
+
+                    <div class="config-row">
+                        <span>GPU</span>
+                        <strong>RTX 5050 Laptop</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>GPU memory</span>
+                        <strong>8 GB</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Training framework</span>
+                        <strong>PyTorch</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Completed epochs</span>
+                        <strong>48 / 50</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Best epoch</span>
+                        <strong class="positive">33</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Training duration</span>
+                        <strong>Approx. 7.08 minutes</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Model parameters</span>
+                        <strong>2,389,735</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Saved model size</span>
+                        <strong>5.4 MB</strong>
+                    </div>
+
+                    <div class="config-row">
+                        <span>Best checkpoint</span>
+                        <strong>best.pt</strong>
+                    </div>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"></div>
+
+                </div>
+
+                <p class="graph-caption">
+                    48 of 50 planned epochs completed.
+                </p>
+
+                <div class="training-status">
+
+                    Early stopping triggered after
+                    15 epochs without improvement.
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- TRAINING GRAPHS -->
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                Experimental evidence
+            </div>
+
+            <h2>Training and validation curves</h2>
+
+            <p>
+                Actual graphs generated during the
+                YOLO26n fine-tuning experiment.
+            </p>
+
+        </div>
+
+        <article class="panel">
+
+            <img id="training-graph"
+                 class="training-image"
+                 alt="Actual YOLO26n training results showing losses, precision, recall and mAP over 48 epochs"
+                 tabindex="0"
+                 hidden>
+
+            <div id="graph-placeholder"
+                 class="graph-placeholder">
+
+                <h3>Training graph asset</h3>
+
+                <p style="margin-top: 12px;">
+                    Copy the generated results.png file
+                    into the frontend assets folder.
+                </p>
+
+                <p style="margin-top: 10px;">
+                    <code>frontend/assets/training_results.png</code>
+                </p>
+
+            </div>
+
+            <p class="graph-caption">
+                Training losses decreased throughout the
+                experiment. Validation classification loss
+                increased during later epochs, suggesting
+                some degree of overfitting.
+            </p>
+
+        </article>
+
+
+        <!-- FINE-TUNED METRICS -->
+
+        <div class="section-heading">
+
+            <h2>Best checkpoint validation results</h2>
+
+        </div>
+
+        <div class="metrics">
+
+            <article class="metric">
+
+                <span>Precision</span>
+
+                <strong>94.8%</strong>
+
+                <small>Correctness of positive detections</small>
+
+            </article>
+
+            <article class="metric">
+
+                <span>Recall</span>
+
+                <strong>86.1%</strong>
+
+                <small>Detection of annotated people</small>
+
+            </article>
+
+            <article class="metric">
+
+                <span>mAP50</span>
+
+                <strong>95.2%</strong>
+
+                <small>Detection performance at IoU 0.50</small>
+
+            </article>
+
+            <article class="metric">
+
+                <span>mAP50-95</span>
+
+                <strong>75.5%</strong>
+
+                <small>Across multiple IoU thresholds</small>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+         TAB 3: MODEL COMPARISON
+    ============================== -->
+
+    <section id="comparison-panel"
+             class="tab-panel"
+             role="tabpanel"
+             aria-labelledby="tab-comparison"
+             hidden>
+
+        <div class="grid-two">
+
+            <article class="model-card pretrained">
+
+                <div class="model-icon">P</div>
+
+                <h2>Pretrained YOLO26n</h2>
+
+                <p>
+                    Original model weights trained on
+                    a large general-purpose dataset.
+                    Used as our baseline and preferred
+                    production default.
+                </p>
+
+                <span class="tag">
+                    RECOMMENDED DEFAULT
+                </span>
+
+            </article>
+
+
+            <article class="model-card finetuned">
+
+                <div class="model-icon">F</div>
+
+                <h2>Fine-tuned YOLO26n</h2>
+
+                <p>
+                    Custom person detector fine-tuned
+                    using our 306 training images and
+                    evaluated on 100 validation images.
+                </p>
+
+                <span class="tag custom">
+                    CUSTOM EXPERIMENTAL MODEL
+                </span>
+
+            </article>
+
+        </div>
+
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                Comparative evaluation
+            </div>
+
+            <h2>Pretrained vs fine-tuned performance</h2>
+
+            <p>
+                Both models evaluated on the same
+                validation dataset using matching settings.
+            </p>
+
+        </div>
+
+
+        <!-- INTERACTIVE BAR CHART -->
+
+        <article class="panel">
+
+            <h2>Validation detection performance</h2>
+
+            <div class="chart-legend">
+
+                <span>
+                    <i class="dot blue-dot"></i>
+                    Pretrained YOLO26n
+                </span>
+
+                <span>
+                    <i class="dot purple-dot"></i>
+                    Fine-tuned YOLO26n
+                </span>
+
+            </div>
+
+            <div id="comparison-chart"></div>
+
+            <div class="chart-scale">
+
+                <span>0%</span>
+                <span>25%</span>
+                <span>50%</span>
+                <span>75%</span>
+                <span>100%</span>
+
+            </div>
+
+            <p class="graph-caption">
+                Higher values indicate better performance
+                on the measured validation metric.
+            </p>
+
+        </article>
+
+
+        <!-- METRICS TABLE -->
+
+        <div class="section-heading">
+
+            <h2>Detailed validation results</h2>
+
+        </div>
+
+        <article class="panel">
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Metric</th>
+
+                            <th>Pretrained</th>
+
+                            <th>Fine-tuned</th>
+
+                            <th>Change (pp)</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Precision</td>
+
+                            <td>93.95%</td>
+
+                            <td class="positive">94.77%</td>
+
+                            <td class="positive">+0.82</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Recall</td>
+
+                            <td class="highlight">95.58%</td>
+
+                            <td>86.28%</td>
+
+                            <td class="negative">-9.30</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>mAP50</td>
+
+                            <td class="highlight">98.92%</td>
+
+                            <td>95.21%</td>
+
+                            <td class="negative">-3.71</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>mAP50-95</td>
+
+                            <td class="highlight">96.53%</td>
+
+                            <td>75.38%</td>
+
+                            <td class="negative">-21.16</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="graph-caption">
+                pp = percentage points. Differences are
+                taken from the evaluation script output.
+                Validation annotations were initially generated
+                by the pretrained model, which may favour
+                its measured performance.
+            </p>
+
+        </article>
+
+
+        <!-- PRACTICAL VIDEO COMPARISON -->
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                Application-level evaluation
+            </div>
+
+            <h2>Practical video experiments</h2>
+
+            <p>
+                Both models integrated with the same
+                BoT-SORT tracker and virtual gate algorithm.
+            </p>
+
+        </div>
+
+        <article class="panel">
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Video</th>
+
+                            <th>Model</th>
+
+                            <th>Entries</th>
+
+                            <th>Exits</th>
+
+                            <th>Track IDs</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Ancient people</td>
+                            <td>Pretrained</td>
+                            <td>22</td>
+                            <td>14</td>
+                            <td>88</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Ancient people</td>
+                            <td>Fine-tuned</td>
+                            <td>21</td>
+                            <td>13</td>
+                            <td>143</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Mall stairs</td>
+                            <td>Pretrained</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>89</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Mall stairs</td>
+                            <td>Fine-tuned</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>138</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Random walking</td>
+                            <td>Pretrained</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>67</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Random walking</td>
+                            <td>Fine-tuned</td>
+                            <td>5</td>
+                            <td>8</td>
+                            <td>81</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="graph-caption">
+                These are observed development-video
+                results, not independently verified
+                counting accuracy measurements.
+                Distinct track IDs do not represent
+                the number of unique visitors.
+            </p>
+
+        </article>
+
+
+        <!-- TRACKING COMPARISON CHART -->
+
+        <div class="section-heading">
+
+            <h2>Observed tracking identities</h2>
+
+        </div>
+
+        <article class="panel">
+
+            <div class="chart-legend">
+
+                <span>
+                    <i class="dot blue-dot"></i>
+                    Pretrained
+                </span>
+
+                <span>
+                    <i class="dot purple-dot"></i>
+                    Fine-tuned
+                </span>
+
+            </div>
+
+            <div id="tracking-chart"></div>
+
+            <p class="graph-caption">
+                The pretrained model produced fewer observed
+                track IDs across all three development videos.
+                This may suggest reduced tracking fragmentation,
+                but does not independently establish tracking
+                accuracy or ID-switch frequency.
+            </p>
+
+        </article>
+
+    </section>
+
+
+    <!-- ==============================
+         TAB 4: RESEARCH FINDINGS
+    ============================== -->
+
+    
+
+<section id="testing-panel"
+         class="tab-panel"
+         role="tabpanel"
+         aria-labelledby="tab-testing"
+         hidden>
+
+    <!-- TESTING OVERVIEW -->
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            Held-out dataset evaluation
+        </div>
+
+        <h2>Independent model testing</h2>
+
+        <p>
+            Both models evaluated on 100 images
+            extracted from six additional videos
+            not used during fine-tuning.
+        </p>
+
+    </div>
+
+    <div class="metrics">
+
+        <article class="metric">
+            <span>Test Images</span>
+            <strong>100</strong>
+            <small>Held-out image dataset</small>
+        </article>
+
+        <article class="metric">
+            <span>Test Video Sources</span>
+            <strong>6</strong>
+            <small>Different pedestrian scenes</small>
+        </article>
+
+        <article class="metric">
+            <span>Person Annotations</span>
+            <strong>1,113</strong>
+            <small>Bounding-box instances</small>
+        </article>
+
+        <article class="metric">
+            <span>Best Test mAP50</span>
+            <strong>97.28%</strong>
+            <small>Pretrained YOLO26n</small>
+        </article>
+
+    </div>
+
+
+    <!-- TEST DATASET AND CONFIGURATION -->
+
+    <div class="grid-two">
+
+        <article class="panel">
+
+            <div class="eyebrow">Test dataset</div>
+
+            <h2>Source distribution</h2>
+
+            <p class="description">
+                Uniform frame sampling from six
+                additional video sources.
+            </p>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Video source</th>
+                            <th>Test images</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr><td>fgh-1.mp4</td><td>20</td></tr>
+                        <tr><td>fgh-2.mp4</td><td>15</td></tr>
+                        <tr><td>fgh-3.mp4</td><td>20</td></tr>
+                        <tr><td>fgh-4.mp4</td><td>15</td></tr>
+                        <tr><td>fgh-5.mp4</td><td>15</td></tr>
+                        <tr><td>fgh-6.mp4</td><td>15</td></tr>
+
+                        <tr>
+                            <td><strong>Total</strong></td>
+                            <td><strong>100</strong></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="graph-caption">
+                98 images contain person annotations,
+                while two have empty annotations.
+                Fourteen annotation files differ from
+                the original automatic labels after review.
+            </p>
+
+        </article>
+
+
+        <article class="panel">
+
+            <div class="eyebrow">Evaluation settings</div>
+
+            <h2>Testing configuration</h2>
+
+            <p class="description">
+                Matching settings applied to both models.
+                Model weights remain unchanged.
+            </p>
+
+            <div class="config-list">
+
+                <div class="config-row">
+                    <span>Dataset split</span>
+                    <strong>Test</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Target class</span>
+                    <strong>Person (0)</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Image size</span>
+                    <strong>640 × 640</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Batch size</span>
+                    <strong>8</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Confidence threshold</span>
+                    <strong>0.001</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Configured IoU threshold</span>
+                    <strong>0.70</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>GPU</span>
+                    <strong>RTX 5050 Laptop</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>CUDA</span>
+                    <strong>13.2</strong>
+                </div>
+
+                <div class="config-row">
+                    <span>Weight updates</span>
+                    <strong class="positive">None</strong>
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- TEST MODEL COMPARISON -->
+
+    <div class="section-heading">
+
+        <div class="eyebrow">Test performance</div>
+
+        <h2>Pretrained vs fine-tuned</h2>
+
+        <p>
+            Person detection metrics measured on
+            the same held-out test dataset.
+        </p>
+
+    </div>
+
+    <article class="panel">
+
+        <h2>Detection performance comparison</h2>
+
+        <div class="chart-legend">
+
+            <span>
+                <i class="dot blue-dot"></i>
+                Pretrained YOLO26n
+            </span>
+
+            <span>
+                <i class="dot purple-dot"></i>
+                Fine-tuned YOLO26n
+            </span>
+
+        </div>
+
+        <div id="testing-chart"></div>
+
+        <div class="chart-scale">
+            <span>0%</span>
+            <span>25%</span>
+            <span>50%</span>
+            <span>75%</span>
+            <span>100%</span>
+        </div>
+
+        <p class="graph-caption">
+            Higher values represent better measured
+            person detection performance.
+        </p>
+
+    </article>
+
+
+    <div class="section-heading">
+        <h2>Detailed testing results</h2>
+    </div>
+
+    <article class="panel">
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Pretrained</th>
+                        <th>Fine-tuned</th>
+                        <th>Change (pp)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+        <tr>
+            <td>Precision</td>
+            <td class="highlight">94.15%</td>
+            <td>72.21%</td>
+            <td class="negative">-21.95</td>
+        </tr>
+    
+        <tr>
+            <td>Recall</td>
+            <td class="highlight">91.11%</td>
+            <td>71.61%</td>
+            <td class="negative">-19.50</td>
+        </tr>
+    
+        <tr>
+            <td>F1-score</td>
+            <td class="highlight">92.60%</td>
+            <td>71.91%</td>
+            <td class="negative">-20.70</td>
+        </tr>
+    
+        <tr>
+            <td>mAP50</td>
+            <td class="highlight">97.28%</td>
+            <td>79.35%</td>
+            <td class="negative">-17.93</td>
+        </tr>
+    
+        <tr>
+            <td>mAP50-95</td>
+            <td class="highlight">91.49%</td>
+            <td>56.39%</td>
+            <td class="negative">-35.10</td>
+        </tr>
+    
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="graph-caption">
+            Change = fine-tuned minus pretrained.
+            Values are taken from the actual
+            testing script output.
+        </p>
+
+    </article>
+
+
+    <!-- VALIDATION VS TESTING -->
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            Generalization analysis
+        </div>
+
+        <h2>Validation vs testing</h2>
+
+        <p>
+            Comparing previously measured validation
+            performance with held-out test performance.
+        </p>
+
+    </div>
+
+    <article class="panel">
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Pretrained Val</th>
+                        <th>Pretrained Test</th>
+                        <th>Fine-tuned Val</th>
+                        <th>Fine-tuned Test</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+        <tr>
+            <td>Precision</td>
+            <td>93.95%</td>
+            <td class="highlight">94.15%</td>
+            <td>94.77%</td>
+            <td>72.21%</td>
+        </tr>
+    
+        <tr>
+            <td>Recall</td>
+            <td>95.58%</td>
+            <td class="highlight">91.11%</td>
+            <td>86.28%</td>
+            <td>71.61%</td>
+        </tr>
+    
+        <tr>
+            <td>mAP50</td>
+            <td>98.92%</td>
+            <td class="highlight">97.28%</td>
+            <td>95.21%</td>
+            <td>79.35%</td>
+        </tr>
+    
+        <tr>
+            <td>mAP50-95</td>
+            <td>96.53%</td>
+            <td class="highlight">91.49%</td>
+            <td>75.38%</td>
+            <td>56.39%</td>
+        </tr>
+    
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="finding warning"
+             style="margin-top: 25px;">
+
+            <h3>Generalization gap</h3>
+
+            <p>
+                The pretrained model retained strong
+                performance on the test dataset.
+                The fine-tuned model experienced
+                a larger decline, suggesting limited
+                generalization to the new video scenes.
+            </p>
+
+        </div>
+
+    </article>
+
+
+    <!-- INFERENCE SPEED -->
+
+    <div class="section-heading">
+
+        <h2>Inference performance</h2>
+
+        <p>
+            Average processing time per image
+            reported during test evaluation.
+        </p>
+
+    </div>
+
+    <article class="panel">
+
+        <div class="table-scroll">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Processing stage</th>
+                        <th>Pretrained</th>
+                        <th>Fine-tuned</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Preprocessing</td>
+                        <td>0.9 ms</td>
+                        <td>0.7 ms</td>
+                    </tr>
+
+                    <tr>
+                        <td>Inference</td>
+                        <td>7.6 ms</td>
+                        <td>5.3 ms</td>
+                    </tr>
+
+                    <tr>
+                        <td>Postprocessing</td>
+                        <td>6.4 ms</td>
+                        <td>3.5 ms</td>
+                    </tr>
+
+                    <tr>
+                        <td>Total reported stages</td>
+                        <td>14.9 ms</td>
+                        <td class="positive">9.5 ms</td>
+                    </tr>
+
+                    <tr>
+                        <td>Model parameters</td>
+                        <td>2,408,932</td>
+                        <td>2,389,735</td>
+                    </tr>
+
+                    <tr>
+                        <td>Computational complexity</td>
+                        <td>5.5 GFLOPs</td>
+                        <td>5.4 GFLOPs</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="graph-caption">
+            The fine-tuned model was faster during
+            this evaluation but had lower detection
+            performance. These timings exclude the
+            complete video tracking and counting pipeline.
+        </p>
+
+    </article>
+
+
+    <!-- EVALUATION GRAPH GALLERY -->
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            Actual experimental evidence
+        </div>
+
+        <h2>Testing graphs and confusion matrices</h2>
+
+        <p>
+            Original plots generated by Ultralytics
+            during test evaluation. Select a graph
+            to compare both models.
+        </p>
+
+    </div>
+
+    <article class="panel">
+
+        <div class="test-graph-toolbar">
+
+            <label for="test-graph-select">
+                Evaluation visualization
+            </label>
+
+            <select id="test-graph-select">
+
+                <option value="confusion_matrix.png">
+                    Confusion Matrix
+                </option>
+
+                <option value="confusion_matrix_normalized.png">
+                    Normalized Confusion Matrix
+                </option>
+
+                <option value="BoxPR_curve.png">
+                    Precision-Recall Curve
+                </option>
+
+                <option value="BoxF1_curve.png">
+                    F1-Confidence Curve
+                </option>
+
+                <option value="BoxP_curve.png">
+                    Precision-Confidence Curve
+                </option>
+
+                <option value="BoxR_curve.png">
+                    Recall-Confidence Curve
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="grid-two">
+
+            <div>
+
+                <h3 class="test-image-title">
+                    Pretrained YOLO26n
+                </h3>
+
+                <img id="pretrained-test-graph"
+                     class="training-image zoomable"
+                     alt="Pretrained model test evaluation graph"
+                     tabindex="0"
+                     loading="lazy">
+
+            </div>
+
+            <div>
+
+                <h3 class="test-image-title">
+                    Fine-tuned YOLO26n
+                </h3>
+
+                <img id="finetuned-test-graph"
+                     class="training-image zoomable"
+                     alt="Fine-tuned model test evaluation graph"
+                     tabindex="0"
+                     loading="lazy">
+
+            </div>
+
+        </div>
+
+        <p id="test-graph-description"
+           class="graph-caption"></p>
+
+    </article>
+
+
+    <!-- TEST PREDICTIONS -->
+
+    <div class="section-heading">
+
+        <h2>Ground truth and model predictions</h2>
+
+        <p>
+            Visual comparison between the reference
+            annotations and actual model detections.
+        </p>
+
+    </div>
+
+    <article class="panel">
+
+        <div class="test-graph-toolbar">
+
+            <label for="test-batch-select">
+                Evaluation batch
+            </label>
+
+            <select id="test-batch-select">
+                <option value="0">Batch 1</option>
+                <option value="1">Batch 2</option>
+                <option value="2">Batch 3</option>
+            </select>
+
+        </div>
+
+        <h3 class="test-image-title">
+            Reference annotations
+        </h3>
+
+        <img id="test-ground-truth"
+             class="training-image zoomable"
+             alt="Reference test image annotations"
+             tabindex="0"
+             loading="lazy">
+
+        <div class="grid-two"
+             style="margin-top: 25px;">
+
+            <div>
+
+                <h3 class="test-image-title">
+                    Pretrained predictions
+                </h3>
+
+                <img id="pretrained-test-predictions"
+                     class="training-image zoomable"
+                     alt="Pretrained model predictions"
+                     tabindex="0"
+                     loading="lazy">
+
+            </div>
+
+            <div>
+
+                <h3 class="test-image-title">
+                    Fine-tuned predictions
+                </h3>
+
+                <img id="finetuned-test-predictions"
+                     class="training-image zoomable"
+                     alt="Fine-tuned model predictions"
+                     tabindex="0"
+                     loading="lazy">
+
+            </div>
+
+        </div>
+
+        <p class="graph-caption">
+            Ultralytics uses the val_batch filename
+            convention even when evaluating the test split.
+            These images were generated during test evaluation.
+        </p>
+
+    </article>
+
+
+    <!-- TESTING CONCLUSION -->
+
+    <div class="section-heading">
+
+        <h2>Testing conclusions</h2>
+
+    </div>
+
+    <article class="panel">
+
+        <div class="finding">
+
+            <h3>Stronger pretrained performance</h3>
+
+            <p>
+                Pretrained YOLO26n achieved higher
+                precision, recall, F1-score, mAP50
+                and mAP50-95 on the test dataset.
+            </p>
+
+        </div>
+
+        <div class="finding warning">
+
+            <h3>Limited fine-tuned generalization</h3>
+
+            <p>
+                Limited training diversity and possible
+                overfitting may explain the performance
+                difference. These causes require further
+                controlled experiments to establish.
+            </p>
+
+        </div>
+
+        <div class="finding purple">
+
+            <h3>Annotation limitation</h3>
+
+            <p>
+                Test labels were initially generated
+                using pretrained YOLO26n and manually
+                reviewed using MakeSense AI. Remaining
+                annotation bias may favour the pretrained
+                model.
+            </p>
+
+        </div>
+
+        <div class="finding">
+
+            <h3>Scope of testing</h3>
+
+            <p>
+                These results evaluate person detection,
+                not tracking identity accuracy or
+                entry-exit counting accuracy.
+                Application-level counting requires
+                separately verified crossing events.
+            </p>
+
+        </div>
+
+    </article>
+
+</section>
+
+<section id="findings-panel"
+             class="tab-panel"
+             role="tabpanel"
+             aria-labelledby="tab-findings"
+             hidden>
+
+        <article class="panel">
+
+            <div class="eyebrow">
+                Experimental discussion
+            </div>
+
+            <h2>What did we learn?</h2>
+
+            <p class="description">
+                Fine-tuning is an experimental process.
+                A successful training run does not always
+                guarantee improved generalization.
+            </p>
+
+
+            <div class="finding">
+
+                <h3>Successful custom fine-tuning</h3>
+
+                <p>
+                    The pretrained YOLO26n model was
+                    successfully fine-tuned on a custom
+                    pedestrian dataset using transfer learning,
+                    GPU acceleration and early stopping.
+                </p>
+
+            </div>
+
+
+            <div class="finding warning">
+
+                <h3>Limited performance improvement</h3>
+
+                <p>
+                    Fine-tuning slightly improved validation
+                    precision, but reduced validation recall
+                    and mean average precision. On the
+                    held-out test dataset, the pretrained
+                    model outperformed the fine-tuned model
+                    across all five measured metrics.
+                </p>
+
+            </div>
+
+
+            <div class="finding warning">
+
+                <h3>Possible overfitting</h3>
+
+                <p>
+                    Training loss consistently decreased,
+                    while validation classification loss
+                    increased during later epochs. This
+                    suggests some degree of overfitting.
+                </p>
+
+            </div>
+
+
+            <div class="finding purple">
+
+                <h3>Annotation bias</h3>
+
+                <p>
+                    Initial dataset annotations were generated
+                    using pretrained YOLO26n. Even after review,
+                    the validation and test labels may retain
+                    biases towards the pretrained model.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- LIMITATIONS AND FUTURE WORK -->
+
+        <div class="section-heading">
+
+            <h2>Limitations and future improvements</h2>
+
+        </div>
+
+        <div class="grid-three">
+
+            <article class="pipeline-card">
+
+                <strong>01</strong>
+
+                <h3>Dataset Size</h3>
+
+                <p>
+                    Collect more real-world pedestrian
+                    recordings and independently annotated
+                    images to support better generalization.
+                </p>
+
+            </article>
+
+            <article class="pipeline-card">
+
+                <strong>02</strong>
+
+                <h3>Frame Diversity</h3>
+
+                <p>
+                    Reduce redundant frames and sample
+                    different locations, timestamps,
+                    lighting conditions and camera viewpoints.
+                </p>
+
+            </article>
+
+            <article class="pipeline-card">
+
+                <strong>03</strong>
+
+                <h3>Independent Evaluation</h3>
+
+                <p>
+                    Extend the held-out evaluation using fully
+                    independently annotated footage and
+                    verified directional crossing events.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <!-- FINAL MODEL SELECTION -->
+
+        <section class="recommendation">
+
+            <div class="eyebrow">
+                Engineering decision
+            </div>
+
+            <h2>Final model selection</h2>
+
+            <p>
+                Based on the validation metrics, held-out
+                test results and practical development-video
+                comparisons,
+                pretrained YOLO26n has been selected as
+                VisionTrack's preferred default model.
+            </p>
+
+            <p>
+                The custom fine-tuned model remains available
+                for experimentation and comparison.
+                Both models can be selected directly
+                from the video analysis interface.
+            </p>
+
+            <p>
+                Held-out testing produced an mAP50 of 97.28%
+                for the pretrained model and 79.35%
+                for the fine-tuned model. These results
+                support the existing model selection.
+                Separate system-level evaluation remains
+                necessary to establish counting accuracy.
+            </p>
+
+            <a href="/static/analyze.html"
+               class="button primary">
+
+                Experiment with Both Models &rarr;
+
+            </a>
+
+        </section>
+
+    </section>
+
+</div>
+
+</main>
+
+
+<!-- TRAINING GRAPH VIEWER -->
+
+<dialog id="graph-dialog"
+        aria-labelledby="graph-dialog-title">
+
+    <div class="dialog-head">
+
+        <h2 id="graph-dialog-title">
+            YOLO26n Training Results
+        </h2>
+
+        <button id="close-dialog"
+                class="button">
+            Close
+        </button>
+
+    </div>
+
+    <img id="large-graph"
+         alt="Enlarged training and validation curves">
+
+</dialog>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="logo">
+                Vision<span>Track</span>
+            </div>
+
+            <p style="margin-top: 14px; max-width: 380px;">
+                A deep learning semester project
+                combining custom model training,
+                multi-object tracking and intelligent
+                visitor traffic analytics.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Explore</h3>
+
+            <a href="/dashboard">Home</a>
+
+            <a href="/static/analyze.html">
+                Video Analysis
+            </a>
+
+            <a href="/static/results.html">
+                Visitor Analytics
+            </a>
+
+            <a href="/static/models.html">
+                Model Laboratory
+            </a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Resources</h3>
+
+            <a href="/static/about.html">
+                About Project
+            </a>
+
+            <a href="/docs">
+                API Documentation
+            </a>
+
+            <a href="https://github.com/AliMuhammad78"
+               target="_blank"
+               rel="noopener">
+
+                GitHub Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <span>
+            &copy; 2026 VisionTrack. Academic Project.
+        </span>
+
+        <span>
+            Designed &amp; Developed by
+            <strong>Muhammad Ali Saagar</strong>
+            · University of Gujrat
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+
+<script>
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+
+/* ==============================
+   ACTUAL EXPERIMENTAL DATA
+============================== */
+
+const evaluation = [
+
+    {
+        metric: "Precision",
+        pretrained: 93.95,
+        finetuned: 94.77
+    },
+
+    {
+        metric: "Recall",
+        pretrained: 95.58,
+        finetuned: 86.28
+    },
+
+    {
+        metric: "mAP50",
+        pretrained: 98.92,
+        finetuned: 95.21
+    },
+
+    {
+        metric: "mAP50-95",
+        pretrained: 96.53,
+        finetuned: 75.38
+    }
+
+];
+
+
+
+
+const testingEvaluation = [
+
+    {
+        metric: "Precision",
+        pretrained: 94.15,
+        finetuned: 72.21
+    },
+
+    {
+        metric: "Recall",
+        pretrained: 91.11,
+        finetuned: 71.61
+    },
+
+    {
+        metric: "F1-score",
+        pretrained: 92.60,
+        finetuned: 71.91
+    },
+
+    {
+        metric: "mAP50",
+        pretrained: 97.28,
+        finetuned: 79.35
+    },
+
+    {
+        metric: "mAP50-95",
+        pretrained: 91.49,
+        finetuned: 56.39
+    }
+
+];
+
+
+const tracking = [
+
+    {
+        metric: "Ancient people video",
+        pretrained: 88,
+        finetuned: 143
+    },
+
+    {
+        metric: "Mall stairs video",
+        pretrained: 89,
+        finetuned: 138
+    },
+
+    {
+        metric: "Random walking video",
+        pretrained: 67,
+        finetuned: 81
+    }
+
+];
+
+
+/* ==============================
+   GENERATE COMPARISON CHARTS
+============================== */
+
+function renderChart(
+    containerId,
+    data,
+    maxValue,
+    suffix = ""
+) {
+
+    const host = $(containerId);
+
+    host.replaceChildren();
+
+    const bars = [];
+
+    for (const item of data) {
+
+        const group =
+            document.createElement("div");
+
+        group.className = "chart-group";
+
+        const title =
+            document.createElement("h3");
+
+        title.textContent = item.metric;
+
+        group.append(title);
+
+
+        for (const model of [
+            "pretrained",
+            "finetuned"
+        ]) {
+
+            const row =
+                document.createElement("div");
+
+            row.className = "bar-row";
+
+
+            const label =
+                document.createElement("span");
+
+            label.textContent =
+                model === "pretrained"
+                    ? "Pretrained"
+                    : "Fine-tuned";
+
+
+            const track =
+                document.createElement("div");
+
+            track.className = "bar-track";
+
+
+            const bar =
+                document.createElement("div");
+
+            bar.className = `bar ${model}`;
+
+            const percentage =
+                Math.min(
+                    100,
+                    item[model] / maxValue * 100
+                );
+
+            bar.style.width = "0%";
+
+
+            const value =
+                document.createElement("strong");
+
+            value.textContent =
+                suffix === "%"
+                    ? `${item[model].toFixed(2)}%`
+                    : item[model];
+
+
+            track.title =
+                `${label.textContent}: ${value.textContent}`;
+
+            track.append(bar);
+
+            row.append(label, track, value);
+
+            group.append(row);
+
+            bars.push({
+                element: bar,
+                width: percentage
+            });
+
+        }
+
+        host.append(group);
+
+    }
+
+
+    requestAnimationFrame(() => {
+
+        requestAnimationFrame(() => {
+
+            for (const bar of bars) {
+
+                bar.element.style.width =
+                    `${bar.width}%`;
+
+            }
+
+        });
+
+    });
+
+}
+
+
+/* ==============================
+   TAB NAVIGATION
+============================== */
+
+const tabs = [
+    "dataset",
+    "training",
+    "comparison",
+    "testing",
+    "findings"
+];
+
+function openTab(name) {
+
+    if (!tabs.includes(name)) return;
+
+    for (const tab of tabs) {
+
+        const active = name === tab;
+
+        $(`tab-${tab}`).classList.toggle(
+            "active",
+            active
+        );
+
+        $(`tab-${tab}`).setAttribute(
+            "aria-selected",
+            String(active)
+        );
+
+        $(`tab-${tab}`).tabIndex =
+            active ? 0 : -1;
+
+        $(`${tab}-panel`).hidden =
+            !active;
+
+    }
+
+    if (name === "testing") {
+
+        renderChart(
+            "testing-chart",
+            testingEvaluation,
+            100,
+            "%"
+        );
+
+        updateTestGraphs();
+        updateTestPredictions();
+
+    }
+
+    if (name === "comparison") {
+
+        renderChart(
+            "comparison-chart",
+            evaluation,
+            100,
+            "%"
+        );
+
+        renderChart(
+            "tracking-chart",
+            tracking,
+            160
+        );
+
+    }
+
+}
+
+
+for (const name of tabs) {
+
+    const button = $(`tab-${name}`);
+
+    button.addEventListener("click", () => {
+
+        openTab(name);
+
+    });
+
+
+    button.addEventListener("keydown", event => {
+
+        let index = tabs.indexOf(name);
+
+        if (event.key === "ArrowRight") {
+
+            index = (index + 1) % tabs.length;
+
+        } else if (event.key === "ArrowLeft") {
+
+            index =
+                (index - 1 + tabs.length) %
+                tabs.length;
+
+        } else if (event.key === "Home") {
+
+            index = 0;
+
+        } else if (event.key === "End") {
+
+            index = tabs.length - 1;
+
+        } else {
+
+            return;
+
+        }
+
+        event.preventDefault();
+
+        openTab(tabs[index]);
+
+        $(`tab-${tabs[index]}`).focus();
+
+    });
+
+}
+
+
+/* ==============================
+   LOAD ACTUAL TRAINING GRAPH
+============================== */
+
+const graph = $("training-graph");
+
+graph.addEventListener("load", () => {
+
+    graph.hidden = false;
+
+    $("graph-placeholder").hidden = true;
+
+});
+
+
+graph.addEventListener("error", () => {
+
+    graph.hidden = true;
+
+    $("graph-placeholder").hidden = false;
+
+});
+
+
+graph.src =
+    "/static/assets/training_results.png";
+
+
+/* ENLARGE TRAINING GRAPH */
+
+function openGraph() {
+
+    if (graph.hidden) return;
+
+    $("graph-dialog-title").textContent =
+        "YOLO26n Training Results";
+
+    $("large-graph").alt =
+        "Enlarged training and validation curves";
+
+    $("large-graph").src = graph.src;
+
+    $("graph-dialog").showModal();
+
+}
+
+
+graph.addEventListener(
+    "click",
+    openGraph
+);
+
+
+graph.addEventListener("keydown", event => {
+
+    if (
+        event.key === "Enter" ||
+        event.key === " "
+    ) {
+
+        event.preventDefault();
+
+        openGraph();
+
+    }
+
+});
+
+
+$("close-dialog").addEventListener("click", () => {
+
+    $("graph-dialog").close();
+
+});
+
+
+/* ==============================
+   ANIMATED STATISTICS
+============================== */
+
+function animateCounters() {
+
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+        return;
+    }
+
+    for (const element of
+        document.querySelectorAll("[data-count]")) {
+
+        const target =
+            Number(element.dataset.count);
+
+        const duration = 1000;
+
+        const start = performance.now();
+
+        function update(now) {
+
+            const progress =
+                Math.min(
+                    1,
+                    (now - start) / duration
+                );
+
+            const eased =
+                1 - Math.pow(1 - progress, 3);
+
+            element.textContent =
+                Math.round(
+                    target * eased
+                ).toLocaleString();
+
+            if (progress < 1) {
+
+                requestAnimationFrame(update);
+
+            }
+
+        }
+
+        requestAnimationFrame(update);
+
+    }
+
+}
+
+
+
+
+/* ==============================
+   TEST EVALUATION VISUALIZATIONS
+============================== */
+
+const TEST_ASSETS = "/static/assets/testing";
+
+const graphDescriptions = {
+
+    "confusion_matrix.png":
+        "Shows matched person detections, missed annotations and background false positives at the evaluation operating point.",
+
+    "confusion_matrix_normalized.png":
+        "Normalized confusion matrix showing relative detection and background error proportions.",
+
+    "BoxPR_curve.png":
+        "Precision-recall relationship across confidence thresholds. Average precision is derived from this relationship.",
+
+    "BoxF1_curve.png":
+        "F1-score across confidence thresholds, showing the balance between precision and recall.",
+
+    "BoxP_curve.png":
+        "Precision measured across different confidence thresholds.",
+
+    "BoxR_curve.png":
+        "Recall measured across different confidence thresholds."
+
+};
+
+
+function updateTestGraphs() {
+
+    const filename = $("test-graph-select").value;
+
+    $("pretrained-test-graph").src =
+        `${TEST_ASSETS}/pretrained/${filename}`;
+
+    $("finetuned-test-graph").src =
+        `${TEST_ASSETS}/fine-tuned/${filename}`;
+
+    $("test-graph-description").textContent =
+        graphDescriptions[filename] || "";
+
+}
+
+
+function updateTestPredictions() {
+
+    const batch = $("test-batch-select").value;
+
+    $("test-ground-truth").src =
+        `${TEST_ASSETS}/pretrained/val_batch${batch}_labels.jpg`;
+
+    $("pretrained-test-predictions").src =
+        `${TEST_ASSETS}/pretrained/val_batch${batch}_pred.jpg`;
+
+    $("finetuned-test-predictions").src =
+        `${TEST_ASSETS}/fine-tuned/val_batch${batch}_pred.jpg`;
+
+}
+
+
+$("test-graph-select").addEventListener(
+    "change",
+    updateTestGraphs
+);
+
+
+$("test-batch-select").addEventListener(
+    "change",
+    updateTestPredictions
+);
+
+
+function enlargeTestImage(image) {
+
+    if (!image.complete || !image.naturalWidth) {
+        return;
+    }
+
+    $("graph-dialog-title").textContent =
+        image.alt;
+
+    $("large-graph").src = image.src;
+
+    $("large-graph").alt = image.alt;
+
+    $("graph-dialog").showModal();
+
+}
+
+
+for (const image of
+    document.querySelectorAll(".zoomable")) {
+
+    image.addEventListener("click", () => {
+
+        enlargeTestImage(image);
+
+    });
+
+    image.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Enter" ||
+            event.key === " "
+        ) {
+
+            event.preventDefault();
+
+            enlargeTestImage(image);
+
+        }
+
+    });
+
+    image.addEventListener("error", () => {
+
+        image.alt =
+            "Graph unavailable. Check frontend/assets/testing.";
+
+    });
+
+}
+
+
+/* INITIALIZE PAGE */
+
+openTab("dataset");
+
+animateCounters();
+
+</script>
+
+</body>
+</html>

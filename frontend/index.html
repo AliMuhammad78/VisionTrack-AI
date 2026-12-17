@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VisionTrack | Intelligent Visitor Analytics</title>
+<link rel="icon" type="image/png" href="/static/assets/favicon.png">
+
+<style>
+
+:root {
+    --bg: #080f1d;
+    --surface: #111c30;
+    --border: #26364d;
+    --primary: #14b8a6;
+    --blue: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    gap: 25px;
+    background: #080f1df5;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-weight: 650;
+    transition: 0.25s;
+}
+
+.primary {
+    background: linear-gradient(
+        135deg, #0d9488, #0891b2
+    );
+    color: white;
+}
+
+.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #14b8a633;
+}
+
+.secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.secondary:hover {
+    border-color: var(--primary);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 82vh;
+    padding: 90px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 30%,
+            #0c465b55,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 10% 80%,
+            #115e5933,
+            transparent 50%
+        );
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 5.5vw, 86px);
+    letter-spacing: -3px;
+    line-height: 1.08;
+    margin-bottom: 24px;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg, #2dd4bf, #38bdf8
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 580px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+/* COMPUTER VISION ILLUSTRATION */
+
+.vision-panel {
+    background: #111c30;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 25px 80px #0005;
+    animation: appear 0.8s ease-out;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.indicator {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.vision-panel svg {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+}
+
+.panel-caption {
+    padding-top: 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TECHNOLOGY STRIP */
+
+.tech-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 27px 7%;
+    background: #0c1525;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.tech-strip span {
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* FEATURES */
+
+.section {
+    padding: 95px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.feature-number {
+    display: inline-block;
+    font-size: 25px;
+    font-weight: 750;
+    color: var(--primary);
+    margin-bottom: 14px;
+}
+
+.feature h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+    margin: 0 7% 80px;
+    padding: 65px 30px;
+    text-align: center;
+    border: 1px solid #245568;
+    border-radius: 20px;
+    background: linear-gradient(
+        130deg, #123237, #101c35
+    );
+}
+
+.cta h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 55px 7% 25px;
+    background: #060b14;
+    border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+footer h3 {
+    margin-bottom: 14px;
+}
+
+footer p,
+footer a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+footer a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.copyright strong {
+    color: var(--primary);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 5px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 60px;
+    }
+
+    .vision-panel {
+        max-width: 650px;
+        width: 100%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        position: relative;
+    }
+
+    .nav-links {
+        gap: 12px 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .feature-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 60px 7%;
+    }
+
+    .tech-strip {
+        gap: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header class="navbar">
+
+    <a href="/dashboard" class="logo">
+        Vision<span>Track</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="/dashboard" class="active">Home</a>
+
+        <a href="/static/analyze.html">Analyze Video</a>
+
+        <a href="/static/calibrate.html">Gate Calibration</a>
+
+        <a href="/static/results.html">Analytics</a>
+
+        <a href="/static/models.html">Model Lab</a>
+
+        <a href="/static/about.html">About</a>
+
+    </nav>
+
+    <a href="/static/analyze.html" class="button primary">
+        Get Started &rarr;
+    </a>
+
+</header>
+
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="eyebrow">
+            Artificial Intelligence · Computer Vision
+        </div>
+
+        <h1>
+            See movement.<br>
+            <span class="gradient-text">
+                Understand traffic.
+            </span>
+        </h1>
+
+        <p>
+            VisionTrack is an AI-powered visitor tracking
+            and analytics platform that transforms video
+            recordings into meaningful insights.
+        </p>
+
+        <p style="margin-top: 12px;">
+            Detect people, track their movement, count
+            crossings and explore visitor traffic through
+            intelligent visual analytics.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="/static/analyze.html"
+               class="button primary">
+                Start Video Analysis &rarr;
+            </a>
+
+            <a href="#features"
+               class="button secondary">
+                Explore Features
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ILLUSTRATIVE COMPUTER VISION PREVIEW -->
+
+    <div class="vision-panel">
+
+        <div class="panel-header">
+            <span>VisionTrack / Detection Pipeline</span>
+            <span class="indicator">● Concept preview</span>
+        </div>
+
+        <svg viewBox="0 0 560 370"
+             role="img"
+             aria-label="Illustration of pedestrian detection,
+             tracking boxes and virtual gate lines">
+
+            <defs>
+
+                <linearGradient id="scene" x2="0" y2="1">
+
+                    <stop offset="0%" stop-color="#26384e"/>
+
+                    <stop offset="100%" stop-color="#0b1423"/>
+
+                </linearGradient>
+
+                <pattern id="grid"
+                         width="30" height="30"
+                         patternUnits="userSpaceOnUse">
+
+                    <path d="M30 0H0V30"
+                          fill="none"
+                          stroke="#ffffff"
+                          stroke-opacity=".035"/>
+
+                </pattern>
+
+            </defs>
+
+            <rect width="560" height="370"
+                  fill="url(#scene)"/>
+
+            <rect width="560" height="370"
+                  fill="url(#grid)"/>
+
+            <!-- Background passage -->
+
+            <rect x="175" y="35"
+                  width="210" height="210"
+                  rx="5" fill="#3e536a"/>
+
+            <rect x="188" y="47"
+                  width="86" height="187"
+                  fill="#17293b"/>
+
+            <rect x="285" y="47"
+                  width="86" height="187"
+                  fill="#17293b"/>
+
+            <path d="M0 370L175 245H385L560 370"
+                  fill="#1b2b40"/>
+
+            <!-- Person 1 -->
+
+            <g transform="translate(100 115)">
+
+                <circle cx="0" cy="0" r="14"
+                        fill="#a5b5c7"/>
+
+                <path d="M0 18V70
+                         M0 24L-20 53
+                         M0 24L20 53
+                         M0 70L-15 110
+                         M0 70L15 110"
+                      fill="none"
+                      stroke="#879bb2"
+                      stroke-width="16"
+                      stroke-linecap="round"/>
+
+                <rect x="-36" y="-23"
+                      width="72" height="148"
+                      fill="none"
+                      stroke="#2dd4bf"
+                      stroke-width="2"/>
+
+                <text x="-34" y="-30"
+                      fill="#5eead4"
+                      font-size="12">ID 01 · Person</text>
+
+            </g>
+
+            <!-- Person 2 -->
+
+            <g transform="translate(280 132)">
+
+                <circle cx="0" cy="0" r="14"
+                        fill="#a5b5c7"/>
+
+                <path d="M0 18V70
+                         M0 24L-20 53
+                         M0 24L20 53
+                         M0 70L-15 110
+                         M0 70L15 110"
+                      fill="none"
+                      stroke="#879bb2"
+                      stroke-width="16"
+                      stroke-linecap="round"/>
+
+                <rect x="-36" y="-23"
+                      width="72" height="148"
+                      fill="none"
+                      stroke="#38bdf8"
+                      stroke-width="2"/>
+
+                <text x="-34" y="-30"
+                      fill="#7dd3fc"
+                      font-size="12">ID 02 · Person</text>
+
+            </g>
+
+            <!-- Person 3 -->
+
+            <g transform="translate(453 95)">
+
+                <circle cx="0" cy="0" r="14"
+                        fill="#a5b5c7"/>
+
+                <path d="M0 18V70
+                         M0 24L-20 53
+                         M0 24L20 53
+                         M0 70L-15 110
+                         M0 70L15 110"
+                      fill="none"
+                      stroke="#879bb2"
+                      stroke-width="16"
+                      stroke-linecap="round"/>
+
+                <rect x="-36" y="-23"
+                      width="72" height="148"
+                      fill="none"
+                      stroke="#38bdf8"
+                      stroke-width="2"/>
+
+                <text x="-34" y="-30"
+                      fill="#7dd3fc"
+                      font-size="12">ID 03 · Person</text>
+
+            </g>
+
+            <!-- Virtual gate -->
+
+            <path d="M45 292H515"
+                  stroke="#ef4444"
+                  stroke-width="3"/>
+
+            <path d="M75 257H485"
+                  stroke="#2dd4bf"
+                  stroke-width="3"/>
+
+            <text x="48" y="312"
+                  fill="#f87171"
+                  font-size="13">A · Outer gate</text>
+
+            <text x="78" y="248"
+                  fill="#5eead4"
+                  font-size="13">B · Inner gate</text>
+
+            <path d="M280 337V278
+                     M270 288L280 278L290 288"
+                  fill="none"
+                  stroke="#f8fafc"
+                  stroke-width="2"/>
+
+            <text x="296" y="335"
+                  fill="#cbd5e1"
+                  font-size="12">Entry direction</text>
+
+        </svg>
+
+        <div class="panel-caption">
+            Illustration of person detection,
+            tracking IDs and direction-aware virtual gates.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGY STRIP -->
+
+<section class="tech-strip">
+
+    <span>YOLO26n</span>
+
+    <span>BoT-SORT</span>
+
+    <span>PyTorch</span>
+
+    <span>OpenCV</span>
+
+    <span>FastAPI</span>
+
+    <span>SQLite</span>
+
+</section>
+
+
+<!-- FEATURE SECTION -->
+
+<section class="section" id="features">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">Platform capabilities</div>
+
+        <h2>
+            From video to
+            <span class="gradient-text">
+                intelligent insights
+            </span>
+        </h2>
+
+        <p>
+            An integrated computer vision workflow
+            designed for visitor traffic analysis.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature">
+
+            <span class="feature-number">01</span>
+
+            <h3>Person Detection</h3>
+
+            <p>
+                Detect pedestrians using pretrained
+                and custom fine-tuned YOLO26n models.
+            </p>
+
+        </article>
+
+        <article class="feature">
+
+            <span class="feature-number">02</span>
+
+            <h3>Multi-object Tracking</h3>
+
+            <p>
+                Follow pedestrian trajectories and
+                maintain tracking identities using
+                BoT-SORT.
+            </p>
+
+        </article>
+
+        <article class="feature">
+
+            <span class="feature-number">03</span>
+
+            <h3>Virtual Gate Calibration</h3>
+
+            <p>
+                Define monitored passages using
+                automatic gate suggestions or manual
+                two-line calibration.
+            </p>
+
+        </article>
+
+        <article class="feature">
+
+            <span class="feature-number">04</span>
+
+            <h3>Entry &amp; Exit Counting</h3>
+
+            <p>
+                Analyze directional crossings to
+                measure inward and outward visitor flow.
+            </p>
+
+        </article>
+
+        <article class="feature">
+
+            <span class="feature-number">05</span>
+
+            <h3>Visual Analytics</h3>
+
+            <p>
+                Explore crossing statistics,
+                traffic distributions, event history
+                and recorded snapshots.
+            </p>
+
+        </article>
+
+        <article class="feature">
+
+            <span class="feature-number">06</span>
+
+            <h3>Custom Model Research</h3>
+
+            <p>
+                Explore dataset preparation,
+                fine-tuning experiments and comparative
+                model evaluation.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+
+    <h2>Ready to analyze your video?</h2>
+
+    <p>
+        Upload a recording and discover meaningful
+        visitor movement patterns.
+    </p>
+
+    <a href="/static/analyze.html"
+       class="button primary">
+        Launch VisionTrack &rarr;
+    </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="logo">
+                Vision<span>Track</span>
+            </div>
+
+            <p style="margin-top: 14px; max-width: 380px;">
+                An AI-powered visitor tracking and
+                analytics system developed as a
+                deep learning semester project.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Explore</h3>
+
+            <a href="/dashboard">Home</a>
+
+            <a href="/static/analyze.html">
+                Video Analysis
+            </a>
+
+            <a href="/static/results.html">
+                Visitor Analytics
+            </a>
+
+            <a href="/static/models.html">
+                Model Laboratory
+            </a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Project</h3>
+
+            <a href="/static/about.html">About</a>
+
+            <a href="/docs">API Documentation</a>
+
+            <a href="https://github.com/AliMuhammad78"
+               target="_blank" rel="noopener">
+                GitHub Profile
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <span>
+            &copy; 2026 VisionTrack.
+            Academic Project.
+        </span>
+
+        <span>
+            Designed &amp; Developed by
+            <strong>Muhammad Ali Saagar</strong>
+            · University of Gujrat
+        </span>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

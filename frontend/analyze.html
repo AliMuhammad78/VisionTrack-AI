@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Video Analysis | VisionTrack</title>
+<link rel="icon" type="image/png" href="/static/assets/favicon.png">
+
+<style>
+
+:root {
+    --bg: #080f1d;
+    --surface: #111c30;
+    --border: #26364d;
+    --primary: #14b8a6;
+    --blue: #38bdf8;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 7%;
+    gap: 25px;
+    background: #080f1df5;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+.api-status {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.api-status.online {
+    color: #2dd4bf;
+}
+
+.api-status.offline {
+    color: #f87171;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+    text-align: center;
+    padding: 75px 7% 55px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #115e5933,
+        transparent 65%
+    );
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.page-header h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    letter-spacing: -2px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg, #2dd4bf, #38bdf8
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.page-header p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* WORKFLOW */
+
+.workflow {
+    max-width: 1050px;
+    margin: 0 auto 45px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.workflow-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    padding: 18px 8px;
+    border-bottom: 2px solid var(--border);
+}
+
+.workflow-step span {
+    border-radius: 50%;
+    background: var(--surface);
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+}
+
+.workflow-step.active {
+    color: #2dd4bf;
+    border-bottom-color: var(--primary);
+}
+
+.workflow-step.active span {
+    background: #134e4a;
+    color: #5eead4;
+}
+
+/* MAIN LAYOUT */
+
+.workspace {
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 25px 90px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 15px 40px #0002;
+    animation: appear 0.6s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* UPLOAD AREA */
+
+.drop-zone {
+    width: 100%;
+    min-height: 240px;
+    border: 2px dashed #3b526e;
+    border-radius: 14px;
+    background: #0b1526;
+    color: var(--text);
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.drop-zone:hover,
+.drop-zone.dragging {
+    border-color: var(--primary);
+    background: #10302f;
+}
+
+.upload-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 17px;
+    background: #133837;
+    display: grid;
+    place-items: center;
+    color: #2dd4bf;
+}
+
+.upload-icon svg {
+    width: 35px;
+    height: 35px;
+}
+
+.drop-zone strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.drop-zone p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.file-info {
+    margin-top: 18px;
+    padding: 15px 18px;
+    background: #0d302d;
+    border: 1px solid #1b5750;
+    border-radius: 10px;
+}
+
+.file-info strong {
+    color: #5eead4;
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.file-info small {
+    color: var(--muted);
+}
+
+/* FORM FIELDS */
+
+.field {
+    margin-top: 30px;
+}
+
+.field-label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+.text-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #0b1526;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 9px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.text-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #14b8a615;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 9px;
+}
+
+/* MODEL SELECTION CARDS */
+
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.model-card {
+    background: #0b1526;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.model-card:hover {
+    border-color: var(--primary);
+}
+
+.model-card.selected {
+    border-color: var(--primary);
+    background: #10302f;
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.model-card.unavailable {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.model-card input {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+    margin-bottom: 15px;
+}
+
+.model-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.model-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.model-tag {
+    display: inline-block;
+    background: #134e4a;
+    color: #5eead4;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    margin-top: 14px;
+}
+
+.model-tag.custom {
+    color: #93c5fd;
+    background: #1e3a5f;
+}
+
+/* BUTTONS */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 650;
+    transition: 0.25s;
+}
+
+.primary {
+    background: linear-gradient(
+        135deg, #0d9488, #0891b2
+    );
+    color: white;
+}
+
+.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #14b8a633;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 30px;
+    min-height: 52px;
+}
+
+/* PROGRESS AND NOTIFICATIONS */
+
+.progress-section {
+    margin-top: 25px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.progress-track {
+    height: 10px;
+    background: #26364d;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg, #14b8a6, #38bdf8
+    );
+    transition: width 0.2s;
+}
+
+.notice {
+    margin-top: 20px;
+    padding: 14px 17px;
+    background: #142b45;
+    border: 1px solid #254c72;
+    color: #bfdbfe;
+    border-radius: 9px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.notice.error {
+    background: #381c29;
+    border-color: #713342;
+    color: #fca5a5;
+}
+
+.notice.success {
+    background: #10352e;
+    border-color: #206253;
+    color: #5eead4;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    display: grid;
+    gap: 25px;
+}
+
+.guide-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.guide-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #163b3c;
+    color: #2dd4bf;
+    border-radius: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.guide-item h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.guide-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.info-panel {
+    background: linear-gradient(
+        140deg, #102c32, #111c30
+    );
+}
+
+.info-panel p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #2dd4bf;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #060b14;
+    padding: 50px 7% 25px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.footer-grid h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.footer-grid p,
+.footer-grid a {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.copyright strong {
+    color: var(--primary);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        position: relative;
+    }
+
+    .nav-links {
+        gap: 12px 20px;
+    }
+
+    .model-grid,
+    .sidebar,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 22px;
+    }
+
+    .workspace {
+        padding: 0 16px 60px;
+    }
+
+    .workflow-step {
+        font-size: 12px;
+        flex-direction: column;
+    }
+
+    .page-header {
+        padding: 50px 7% 35px;
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="navbar">
+
+    <a href="/dashboard" class="logo">
+        Vision<span>Track</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+
+        <a href="/dashboard">Home</a>
+
+        <a href="/static/analyze.html" class="active">
+            Analyze Video
+        </a>
+
+        <a href="/static/calibrate.html" id="calibrate-link">
+            Gate Calibration
+        </a>
+
+        <a href="/static/results.html" id="results-link">
+            Analytics
+        </a>
+
+        <a href="/static/models.html">Model Lab</a>
+
+        <a href="/static/about.html">About</a>
+
+    </nav>
+
+    <div id="api-status" class="api-status" role="status">
+        ● Checking connection
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- PAGE INTRODUCTION -->
+
+<section class="page-header">
+
+    <div class="eyebrow">
+        VisionTrack / Video Analysis
+    </div>
+
+    <h1>
+        Start your
+        <span class="gradient-text">analysis.</span>
+    </h1>
+
+    <p>
+        Upload a video recording, choose your detection
+        model and let VisionTrack transform pedestrian
+        movement into meaningful visitor analytics.
+    </p>
+
+</section>
+
+
+<!-- WORKFLOW INDICATOR -->
+
+<section class="workflow" aria-label="Analysis workflow">
+
+    <div class="workflow-step active">
+        <span>01</span>
+        Upload Video
+    </div>
+
+    <div class="workflow-step">
+        <span>02</span>
+        Calibrate &amp; Process
+    </div>
+
+    <div class="workflow-step">
+        <span>03</span>
+        Explore Results
+    </div>
+
+</section>
+
+
+<section class="workspace">
+
+    <!-- UPLOAD PANEL -->
+
+    <article class="panel">
+
+        <div class="eyebrow">Step 01</div>
+
+        <h2>Upload your recording</h2>
+
+        <p class="description">
+            Configure your video analysis session below.
+        </p>
+
+        <form id="upload-form">
+
+            <input type="file"
+                   id="video-file"
+                   accept=".mp4,.avi,.mov,.webm"
+                   hidden>
+
+            <!-- DRAG AND DROP -->
+
+            <button type="button"
+                    class="drop-zone"
+                    id="drop-zone">
+
+                <div class="upload-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M12 16V3"/>
+                        <path d="M7 8L12 3L17 8"/>
+                        <path d="M4 15V20H20V15"/>
+
+                    </svg>
+
+                </div>
+
+                <strong>
+                    Drag and drop your video here
+                </strong>
+
+                <p>or click to browse your files</p>
+
+                <p style="margin-top: 15px;">
+                    MP4, AVI, MOV, WEBM · Maximum 500 MB
+                </p>
+
+            </button>
+
+            <div class="file-info" id="file-info" hidden>
+
+                <strong id="file-name"></strong>
+
+                <small id="file-size"></small>
+
+            </div>
+
+
+            <!-- CAMERA NAME -->
+
+            <div class="field">
+
+                <label for="camera-name" class="field-label">
+                    Camera name
+                </label>
+
+                <input type="text"
+                       class="text-input"
+                       id="camera-name"
+                       placeholder="e.g. store-entrance-01">
+
+                <p class="hint">
+                    Reuse a camera name only when the
+                    camera position and framing are unchanged.
+                    Leave blank to create a new camera identity.
+                </p>
+
+            </div>
+
+
+            <!-- MODEL SELECTION -->
+
+            <div class="field">
+
+                <span class="field-label">
+                    Select detection model
+                </span>
+
+                <div class="model-grid">
+
+                    <label class="model-card"
+                           id="pretrained-card">
+
+                        <input type="radio"
+                               name="model"
+                               value="pretrained"
+                               id="pretrained"
+                               disabled>
+
+                        <h3>Pretrained YOLO26n</h3>
+
+                        <p>
+                            General-purpose person detection
+                            using the original model weights.
+                        </p>
+
+                        <span class="model-tag">
+                            RECOMMENDED DEFAULT
+                        </span>
+
+                    </label>
+
+
+                    <label class="model-card"
+                           id="finetuned-card">
+
+                        <input type="radio"
+                               name="model"
+                               value="finetuned"
+                               id="finetuned"
+                               disabled>
+
+                        <h3>Fine-tuned YOLO26n</h3>
+
+                        <p>
+                            Custom experimental model trained
+                            on our project-specific dataset.
+                        </p>
+
+                        <span class="model-tag custom">
+                            CUSTOM MODEL
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <p class="hint">
+                    Explore both models and their evaluation
+                    results in the
+                    <a href="/static/models.html"
+                       style="color: #2dd4bf;">
+                        Model Laboratory.
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- UPLOAD PROGRESS -->
+
+            <div class="progress-section"
+                 id="progress-section" hidden>
+
+                <div class="progress-header">
+
+                    <span id="progress-label">
+                        Uploading video
+                    </span>
+
+                    <span id="progress-percent">0%</span>
+
+                </div>
+
+                <div class="progress-track"
+                     id="progress-track"
+                     role="progressbar"
+                     aria-label="Upload progress"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0">
+
+                    <div id="progress-bar"
+                         class="progress-bar">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="notice"
+                 class="notice"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+
+            <button type="submit"
+                    id="submit-btn"
+                    class="button primary submit-button"
+                    disabled>
+
+                Upload &amp; Continue &rarr;
+
+            </button>
+
+        </form>
+
+        <a id="continue-link"
+           class="text-link"
+           href="/static/calibrate.html"
+           hidden>
+
+            Continue previous session &rarr;
+
+        </a>
+
+    </article>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <article class="panel">
+
+            <div class="eyebrow">Best practices</div>
+
+            <h2>Before uploading</h2>
+
+            <p class="description">
+                Get more reliable detection and counting
+                results by following these guidelines.
+            </p>
+
+
+            <div class="guide-item">
+
+                <div class="guide-icon">01</div>
+
+                <div>
+
+                    <h3>Use a fixed camera</h3>
+
+                    <p>
+                        Stable recordings help maintain
+                        consistent virtual gate coordinates.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="guide-item">
+
+                <div class="guide-icon">02</div>
+
+                <div>
+
+                    <h3>Keep the passage visible</h3>
+
+                    <p>
+                        Ensure the monitored entrance and
+                        pedestrian movement are clearly visible.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="guide-item">
+
+                <div class="guide-icon">03</div>
+
+                <div>
+
+                    <h3>Prefer good lighting</h3>
+
+                    <p>
+                        Clear footage reduces detection
+                        errors and tracking difficulties.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="guide-item">
+
+                <div class="guide-icon">04</div>
+
+                <div>
+
+                    <h3>Start with a short recording</h3>
+
+                    <p>
+                        Short videos are useful for
+                        verifying gate placement and direction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="panel info-panel">
+
+            <div class="eyebrow">Processing engine</div>
+
+            <h2>Powered by AI</h2>
+
+            <p>
+                VisionTrack combines YOLO26n person
+                detection, BoT-SORT tracking and a
+                direction-aware virtual gate algorithm.
+            </p>
+
+            <p>
+                Uploaded recordings are processed
+                through your local VisionTrack backend.
+            </p>
+
+            <a href="/static/about.html"
+               class="text-link">
+
+                Explore the system architecture &rarr;
+
+            </a>
+
+        </article>
+
+    </aside>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="logo">
+                Vision<span>Track</span>
+            </div>
+
+            <p style="margin-top: 14px; max-width: 380px;">
+                An intelligent visitor tracking and
+                analytics platform powered by
+                deep learning and computer vision.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Explore</h3>
+
+            <a href="/dashboard">Home</a>
+
+            <a href="/static/analyze.html">
+                Video Analysis
+            </a>
+
+            <a href="/static/results.html">
+                Analytics
+            </a>
+
+            <a href="/static/models.html">
+                Model Laboratory
+            </a>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>Resources</h3>
+
+            <a href="/static/about.html">About Project</a>
+
+            <a href="/docs">API Documentation</a>
+
+            <a href="https://github.com/AliMuhammad78"
+               target="_blank"
+               rel="noopener">
+
+                GitHub Profile
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="copyright">
+
+        <span>
+            &copy; 2026 VisionTrack. Academic Project.
+        </span>
+
+        <span>
+            Designed &amp; Developed by
+            <strong>Muhammad Ali Saagar</strong>
+            · University of Gujrat
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const MAX_SIZE = 500 * 1024 * 1024;
+
+let selectedFile = null;
+let uploading = false;
+
+const availability = {
+    pretrained: false,
+    finetuned: false
+};
+
+const modelInputs = [
+    $("pretrained"),
+    $("finetuned")
+];
+
+
+/* NOTIFICATIONS */
+
+function showNotice(message, type = "") {
+
+    const notice = $("notice");
+
+    notice.hidden = !message;
+    notice.className = `notice ${type}`;
+    notice.textContent = message;
+}
+
+
+/* SESSION NAVIGATION */
+
+function updateSessionLinks(runId) {
+
+    if (!runId) return;
+
+    const query =
+        `?run_id=${encodeURIComponent(runId)}`;
+
+    $("calibrate-link").href =
+        `/static/calibrate.html${query}`;
+
+    $("results-link").href =
+        `/static/results.html${query}`;
+
+    $("continue-link").href =
+        `/static/calibrate.html${query}`;
+
+    $("continue-link").hidden = false;
+}
+
+try {
+
+    const previousRun =
+        sessionStorage.getItem("visiontrack_run_id");
+
+    updateSessionLinks(previousRun);
+
+} catch {
+    // Navigation will still work using URL parameters.
+}
+
+
+/* FORM CONTROLS */
+
+function selectedModel() {
+
+    return document.querySelector(
+        'input[name="model"]:checked'
+    )?.value;
+}
+
+
+function updateControls() {
+
+    const model = selectedModel();
+
+    $("submit-btn").disabled =
+        uploading ||
+        !selectedFile ||
+        !model ||
+        !availability[model];
+
+    $("drop-zone").disabled = uploading;
+
+    $("camera-name").disabled = uploading;
+
+    for (const input of modelInputs) {
+
+        input.disabled =
+            uploading || !availability[input.value];
+
+        $(`${input.value}-card`).classList.toggle(
+            "selected",
+            input.checked
+        );
+
+        $(`${input.value}-card`).classList.toggle(
+            "unavailable",
+            !availability[input.value]
+        );
+    }
+}
+
+
+/* LOAD AVAILABLE MODELS */
+
+async function loadModels() {
+
+    try {
+
+        const response = await fetch("/api/models", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        for (const model of data.models) {
+
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    availability, model.id
+                )
+            ) {
+                availability[model.id] = model.available;
+            }
+        }
+
+        const preferred =
+            availability[data.default]
+                ? data.default
+                : Object.keys(availability).find(
+                    name => availability[name]
+                );
+
+        if (preferred) {
+            $(preferred).checked = true;
+        }
+
+        $("api-status").className = "api-status online";
+
+        $("api-status").textContent =
+            "● Backend connected";
+
+        if (!preferred) {
+            showNotice(
+                "No model weights are available.",
+                "error"
+            );
+        }
+
+    } catch (error) {
+
+        $("api-status").className =
+            "api-status offline";
+
+        $("api-status").textContent =
+            "● Backend unavailable";
+
+        showNotice(
+            `Cannot connect to VisionTrack: ${error.message}. Make sure the FastAPI server is running.`,
+            "error"
+        );
+
+    } finally {
+        updateControls();
+    }
+}
+
+
+for (const input of modelInputs) {
+
+    input.addEventListener(
+        "change",
+        updateControls
+    );
+}
+
+
+/* FILE SELECTION */
+
+function selectFile(file) {
+
+    if (uploading || !file) return;
+
+    selectedFile = null;
+
+    $("file-info").hidden = true;
+
+    if (!/\.(mp4|avi|mov|webm)$/i.test(file.name)) {
+
+        showNotice(
+            "Unsupported video format.",
+            "error"
+        );
+
+        updateControls();
+
+        return;
+    }
+
+    if (file.size === 0 || file.size > MAX_SIZE) {
+
+        showNotice(
+            "Select a non-empty video smaller than or equal to 500 MB.",
+            "error"
+        );
+
+        updateControls();
+
+        return;
+    }
+
+    selectedFile = file;
+
+    $("file-name").textContent = file.name;
+
+    $("file-size").textContent =
+        `${(file.size / 1024 / 1024).toFixed(2)} MB · Ready to upload`;
+
+    $("file-info").hidden = false;
+
+    $("progress-section").hidden = true;
+
+    showNotice("");
+
+    updateControls();
+}
+
+
+$("drop-zone").addEventListener("click", () => {
+
+    if (!uploading) {
+        $("video-file").click();
+    }
+});
+
+
+$("video-file").addEventListener("change", event => {
+
+    selectFile(event.target.files[0]);
+
+});
+
+
+/* DRAG AND DROP */
+
+const dropZone = $("drop-zone");
+
+for (const eventName of ["dragenter", "dragover"]) {
+
+    dropZone.addEventListener(eventName, event => {
+
+        event.preventDefault();
+
+        if (!uploading) {
+            dropZone.classList.add("dragging");
+        }
+
+    });
+}
+
+
+for (const eventName of ["dragleave", "drop"]) {
+
+    dropZone.addEventListener(eventName, event => {
+
+        event.preventDefault();
+
+        dropZone.classList.remove("dragging");
+
+    });
+}
+
+
+dropZone.addEventListener("drop", event => {
+
+    if (!uploading) {
+        selectFile(event.dataTransfer.files[0]);
+    }
+
+});
+
+
+/* UPLOAD PROGRESS */
+
+function setProgress(percent, label) {
+
+    const value = Math.max(
+        0,
+        Math.min(100, Math.round(percent))
+    );
+
+    $("progress-bar").style.width = `${value}%`;
+
+    $("progress-percent").textContent = `${value}%`;
+
+    $("progress-track").setAttribute(
+        "aria-valuenow",
+        value
+    );
+
+    $("progress-label").textContent = label;
+}
+
+
+/* SEND VIDEO TO FASTAPI */
+
+$("upload-form").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const model = selectedModel();
+
+    if (
+        uploading ||
+        !selectedFile ||
+        !model ||
+        !availability[model]
+    ) {
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("video", selectedFile);
+
+    formData.append("model_name", model);
+
+    formData.append(
+        "camera_name",
+        $("camera-name").value.trim()
+    );
+
+    uploading = true;
+
+    updateControls();
+
+    $("submit-btn").textContent = "Uploading video...";
+
+    $("progress-section").hidden = false;
+
+    showNotice("");
+
+    setProgress(0, "Uploading recording");
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.open("POST", "/api/upload");
+
+
+    // Actual upload progress
+
+    xhr.upload.addEventListener("progress", event => {
+
+        if (event.lengthComputable) {
+
+            setProgress(
+                event.loaded / event.total * 100,
+                "Uploading recording"
+            );
+
+        }
+
+    });
+
+
+    xhr.upload.addEventListener("load", () => {
+
+        setProgress(
+            100,
+            "Upload transferred. Registering session..."
+        );
+
+    });
+
+
+    function uploadFailed(message) {
+
+        uploading = false;
+
+        $("submit-btn").textContent =
+            "Upload & Continue →";
+
+        $("progress-label").textContent =
+            "Upload unsuccessful";
+
+        showNotice(message, "error");
+
+        updateControls();
+    }
+
+
+    xhr.addEventListener("load", () => {
+
+        let data;
+
+        try {
+
+            data = JSON.parse(xhr.responseText);
+
+        } catch {
+
+            uploadFailed("Unexpected server response.");
+
+            return;
+        }
+
+        if (xhr.status < 200 || xhr.status >= 300) {
+
+            const detail =
+                typeof data.detail === "string"
+                    ? data.detail
+                    : `Upload failed (HTTP ${xhr.status})`;
+
+            uploadFailed(detail);
+
+            return;
+        }
+
+        if (!data.run_id) {
+
+            uploadFailed(
+                "Server did not return a processing session ID."
+            );
+
+            return;
+        }
+
+
+        // Store session for subsequent pages
+
+        try {
+
+            sessionStorage.setItem(
+                "visiontrack_run_id",
+                data.run_id
+            );
+
+        } catch {
+            // URL parameter remains available as fallback.
+        }
+
+
+        updateSessionLinks(data.run_id);
+
+        setProgress(100, "Upload completed");
+
+        showNotice(
+            "Video uploaded successfully. Opening gate calibration.",
+            "success"
+        );
+
+        $("submit-btn").textContent =
+            "Opening calibration...";
+
+
+        // Open the next page with the current run ID
+
+        window.location.href =
+            "/static/calibrate.html?run_id=" +
+            encodeURIComponent(data.run_id);
+
+    });
+
+
+    xhr.addEventListener("error", () => {
+
+        uploadFailed(
+            "Network error. Check the FastAPI server and try again."
+        );
+
+    });
+
+
+    xhr.addEventListener("abort", () => {
+
+        uploadFailed("Upload cancelled.");
+
+    });
+
+
+    xhr.send(formData);
+
+});
+
+
+/* INITIALIZE PAGE */
+
+updateControls();
+
+loadModels();
+
+</script>
+
+</body>
+</html>
