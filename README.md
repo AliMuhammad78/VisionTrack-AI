@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# VisionTrack AI
+# VisionTrack AI 
 
 ### Intelligent Visitor Tracking & Directional People Counting
 
@@ -16,7 +16,7 @@ Transforming ordinary CCTV footage into meaningful visitor-flow analytics using 
 
 **Developed by Muhammad Ali**
 
-</div>
+</div> 
 
 ---
 
@@ -38,7 +38,7 @@ https://github.com/user-attachments/assets/0fdc7061-1842-44ad-ac5c-9a34fd5e0606
 
 
 
-## Key Features
+## Key  Features
 
 - Person detection using YOLO26n
 - Pretrained and custom fine-tuned model selection
